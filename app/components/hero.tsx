@@ -1,10 +1,11 @@
+import { FREE_PEOPLE_LIMIT } from "../lib/plan";
 import { PLAY_STORE_URL } from "../lib/store";
 import { ButtonLink, MicChip } from "./ui/button";
 import { Highlight } from "./ui/highlight";
 import { Ion } from "./ui/ionicons";
 import { HeroStage } from "./hero-stage/hero-stage";
 
-const proof = ["Free to start", "Live in under a minute", "Private channels"];
+const proof = [`Free for up to ${FREE_PEOPLE_LIMIT} people`, "Live in under a minute", "Private channels"];
 
 /**
  * Copy on the left, the real talk screen on the right. The phone is pinned

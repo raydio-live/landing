@@ -14,11 +14,11 @@ and words instead: ready = vibrant #0862E0 disc, on air = navy #0A1F4D disc and
 banner with a countdown, wait = pale #DBE8FD disc with the hand icon.
 
 Beats: opening still (Channel is free, Press and hold, then speak) → the
-thumb lands, the disc gives (the app's claim), then You are talking, 30s → 27s,
+thumb lands, the disc gives (the app's claim), then You are talking, 45s → 42s,
 rings leave the phone → let go: the receipt counts Heard by 1, 2, 3 of 3
 (payoff, held 2s) → Marcus is talking, Wait (2.8s) → Channel is free → the
 receipt expires, as the app clears it 10s after the last update = opening
-frame. Loop ~15s. Poster (reduced motion): on air, 27s.
+frame. Loop ~15s. Poster (reduced motion): on air, 42s.
 
 Strings, all verbatim from the Android source: Ops Crew, Radio on, 4 people
 here, You and 3 others, See, Channel is free / Hold the button and speak, You
@@ -85,7 +85,7 @@ After the review: the mic stays mounted from ready to on air (only the label
 changes), and the hand's hand-off gap is down to 50ms. The fresh-eye review
 was not repeated after these fixes.
 
-Assumptions: a 30-second talk limit for the countdown; three listeners hear
+Assumptions: a 45-second talk turn (the app's limit) for the countdown; three listeners hear
 the message (Heard by 3 of 3).
 
 Not checked: Safari / Firefox rendering; a real Android device; dark mode

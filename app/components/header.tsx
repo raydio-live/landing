@@ -11,6 +11,7 @@ const navLinks = [
   { id: "features", label: "Features" },
   { id: "use-cases", label: "Use cases" },
   { id: "private", label: "Privacy" },
+  { id: "plan", label: "Free plan" },
 ];
 
 /**

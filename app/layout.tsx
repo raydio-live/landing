@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_URL } from "./lib/plan";
 import { MotionProvider } from "./components/ui/motion-provider";
 import "./globals.css";
 
@@ -31,14 +32,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Raydio — Instant walkie-talkie for teams",
-  description:
-    "Raydio is a realtime push-to-talk app. Create a channel, invite your crew, hold to talk, and be heard instantly.",
-  metadataBase: new URL("https://raydio.live"),
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Raydio — Instant walkie-talkie for teams",
-    description:
-      "Raydio is a realtime push-to-talk app. Create a channel, invite your crew, hold to talk, and be heard instantly.",
-    url: "https://raydio.live",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     siteName: "Raydio",
     type: "website",
     locale: "en_US",
@@ -46,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Raydio — Instant walkie-talkie for teams",
-    description:
-      "Raydio is a realtime push-to-talk app. Create a channel, invite your crew, hold to talk, and be heard instantly.",
+    description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },
 };

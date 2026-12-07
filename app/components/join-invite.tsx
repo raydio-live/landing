@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  PLAY_STORE_MARKET_URL,
-  PLAY_STORE_PACKAGE,
-  PLAY_STORE_URL,
-} from "../lib/store";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { PLAY_STORE_MARKET_URL, PLAY_STORE_PACKAGE, PLAY_STORE_URL } from "../lib/store";
+import { CopyButton } from "./ui/copy-button";
+import { Ion } from "./ui/ionicons";
 
 const PACKAGE_NAME = PLAY_STORE_PACKAGE;
 const APP_SCHEME = "raydio";
 /** Matches Android join token rules: URL-safe, 8–64 chars. */
 const TOKEN_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+type Platform = "android" | "ios" | "other";
 
 type JoinInviteProps = {
   token: string;
@@ -39,30 +39,61 @@ function httpsAppLink(token: string): string {
   return `https://www.raydio.live/j/${encodeURIComponent(token)}`;
 }
 
-function isAndroidUa(): boolean {
-  if (typeof navigator === "undefined") return false;
-  return /Android/i.test(navigator.userAgent || "");
+function readPlatform(): Platform {
+  const ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+  return "other";
 }
 
-function isMobileUa(): boolean {
-  if (typeof navigator === "undefined") return false;
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+const noSubscribe = () => () => {};
+
+/** The visitor's platform. The server (and first paint) assume "other". */
+function usePlatform(): Platform {
+  return useSyncExternalStore(noSubscribe, readPlatform, () => "other");
+}
+
+/** Same frame as the page's feature tiles: a white card on an 8px rim. */
+function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-[34rem] rounded-[1.75rem] bg-white p-2 shadow-raised">
+      <div className="px-5 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-9">{children}</div>
+    </div>
+  );
+}
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="inline-flex h-8 items-center gap-2 rounded-full bg-brand-tint px-3.5 text-caption font-medium text-deep">
+      <Ion name="radio-outline" size={15} className="text-primary" />
+      {children}
+    </p>
+  );
+}
+
+function IphoneNote() {
+  return (
+    <p className="mt-6 flex gap-3 rounded-2xl bg-mist px-4 py-3.5 text-small text-muted">
+      <Ion name="mic-outline" size={18} className="mt-0.5 shrink-0 text-primary" />
+      <span>
+        <span className="font-semibold text-heading">On iPhone?</span> The
+        iPhone app is coming soon. Raydio is on Android today.
+      </span>
+    </p>
+  );
 }
 
 export function JoinInvite({ token }: JoinInviteProps) {
   const valid = isValidToken(token);
-  const [status, setStatus] = useState<"idle" | "opening" | "waiting">(
-    "idle",
-  );
-  const [android] = useState(() => isAndroidUa());
+  const platform = usePlatform();
+  const [status, setStatus] = useState<"idle" | "opening" | "waiting">("idle");
 
   const webUrl = useMemo(() => httpsAppLink(token), [token]);
   const schemeUrl = useMemo(() => customSchemeUrl(token), [token]);
 
   const openPlayStore = useCallback(() => {
-    if (typeof window === "undefined") return;
     // Prefer market:// on Android so the Play Store app opens when present.
-    if (isAndroidUa()) {
+    if (readPlatform() === "android") {
       window.location.href = PLAY_STORE_MARKET_URL;
       // Safety: if market:// is ignored, land on the HTTPS listing.
       window.setTimeout(() => {
@@ -74,128 +105,108 @@ export function JoinInvite({ token }: JoinInviteProps) {
   }, []);
 
   const tryOpenApp = useCallback(() => {
-    if (!valid || typeof window === "undefined") return;
-
+    if (!valid) return;
     setStatus("opening");
 
-    const ua = navigator.userAgent || "";
-    const isAndroid = /Android/i.test(ua);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-    // Prefer platform-native handoff. Verified App Links usually intercept
-    // before this page loads on Android; this covers browser / open-in-tab cases.
-    if (isAndroid) {
-      // browser_fallback_url → Play Store when app is not installed.
+    // Verified App Links / Universal Links usually open the app before this
+    // page loads; this covers browser and open-in-tab cases.
+    if (readPlatform() === "android") {
+      // browser_fallback_url → Play Store when the app is not installed.
       window.location.href = androidIntentUrl(token);
-    } else if (isIOS) {
-      window.location.href = schemeUrl;
     } else {
-      // Desktop: custom scheme may prompt if a handler is registered.
       window.location.href = schemeUrl;
     }
 
-    // If the app does not take focus, user stays on this page.
+    // If the app does not take focus, the visitor stays on this page.
     window.setTimeout(() => setStatus("waiting"), 1500);
   }, [schemeUrl, token, valid]);
 
-  // Auto-attempt once on mobile so invite links feel instant.
+  // Auto-attempt once on Android so invite links feel instant. Not on iPhone:
+  // without the app, Safari answers a custom scheme with an error dialog.
   useEffect(() => {
-    if (!valid) return;
-    if (!isMobileUa()) return;
-
-    // Small delay so the page paints first (better UX if app is missing).
+    if (!valid || readPlatform() !== "android") return;
+    // Small delay so the page paints first (better if the app is missing).
     const id = window.setTimeout(() => tryOpenApp(), 350);
     return () => window.clearTimeout(id);
   }, [tryOpenApp, valid]);
 
   if (!valid) {
     return (
-      <div className="mx-auto max-w-lg rounded-[1.75rem] border border-line bg-white p-8 shadow-[0_24px_48px_-24px_rgba(21,27,38,0.22)] sm:p-10">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-faint">
-          Invalid invite
-        </p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <Card>
+        <Badge>Invite link</Badge>
+        <h1 className="mt-6 text-balance text-title-sm font-semibold text-heading">
           This join link doesn&rsquo;t look right
         </h1>
-        <p className="mt-4 leading-relaxed text-muted">
-          Invite codes are 8–64 characters (letters, numbers,{" "}
-          <code className="font-mono text-sm text-foreground">-</code> and{" "}
-          <code className="font-mono text-sm text-foreground">_</code>). Ask your
-          teammate for a fresh link from the Raydio app.
+        <p className="mt-4 text-pretty text-body text-muted">
+          Invite codes are 8 to 64 characters: letters, numbers,{" "}
+          <code className="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.875em] text-deep">-</code>{" "}
+          and{" "}
+          <code className="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.875em] text-deep">_</code>.
+          Ask your teammate for a fresh link from the Raydio app.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/" className="btn-primary">
             Go to raydio.live
           </Link>
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-          >
-            Get it on Google Play
-          </a>
+          {platform !== "ios" && (
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              Get it on Google Play
+            </a>
+          )}
         </div>
-      </div>
+        {platform === "ios" && <IphoneNote />}
+      </Card>
     );
   }
 
   return (
-    <div className="mx-auto max-w-lg rounded-[1.75rem] border border-line bg-white p-8 shadow-[0_24px_48px_-24px_rgba(21,27,38,0.22)] sm:p-10">
-      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-faint">
-        Join a channel
-      </p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+    <Card>
+      <Badge>Channel invite</Badge>
+      <h1 className="mt-6 text-balance text-title-sm font-semibold text-heading">
         You&rsquo;re invited to a Raydio channel
       </h1>
-      <p className="mt-4 leading-relaxed text-muted">
-        Open the app to join instantly. Don&rsquo;t have Raydio yet? Install it
-        from Google Play, then come back to this link.
+      <p className="mt-4 text-pretty text-body text-muted">
+        {platform === "ios"
+          ? "Open the link in Raydio to join and start talking."
+          : "Open the app to join instantly. Don’t have Raydio yet? Install it from Google Play, then come back to this link."}
       </p>
 
-      <div className="mt-6 flex items-center gap-3 rounded-2xl bg-mist px-4 py-3.5">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M8 1v10M5 8l3 3 3-3" />
-            <path d="M2 13h12" />
-          </svg>
+      <div className="mt-7 rounded-[1.25rem] bg-[linear-gradient(180deg,#eef4ff,#f6f9ff)] p-4 sm:p-5">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-caption font-medium text-faint">Invite code</p>
+            <p className="mt-1 truncate font-mono text-body font-medium text-heading">{token}</p>
+          </div>
+          <CopyButton
+            text={token}
+            label="Copy code"
+            status="Invite code copied to clipboard"
+            size="lg"
+          />
         </div>
-        <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Invite code</p>
-          <p className="truncate font-mono text-sm text-foreground">{token}</p>
-        </div>
+        <p className="mt-4 border-t border-line pt-4 text-small text-muted">
+          Installed the app? Open it, tap{" "}
+          <span className="font-semibold text-heading">Join with code</span> and
+          paste this code.
+        </p>
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
-        <button
-          type="button"
-          onClick={tryOpenApp}
-          className="btn-primary w-full"
-        >
+        <button type="button" onClick={tryOpenApp} className="btn-primary w-full">
           {status === "opening" ? "Opening Raydio…" : "Open in Raydio"}
         </button>
-        <button
-          type="button"
-          onClick={openPlayStore}
-          className="btn-ghost w-full"
-        >
-          {android ? "Download on Google Play" : "Get it on Google Play"}
-        </button>
+        {platform !== "ios" && (
+          <button type="button" onClick={openPlayStore} className="btn-secondary w-full">
+            {platform === "android" ? "Download on Google Play" : "Get it on Google Play"}
+          </button>
+        )}
       </div>
 
-      {status === "waiting" && (
-        <div className="mt-6 border-t border-line pt-6">
-          <p className="text-sm leading-relaxed text-muted">
+      {platform === "ios" && <IphoneNote />}
+
+      {status === "waiting" && platform !== "ios" && (
+        <div className="mt-6 border-t border-line pt-6" role="status">
+          <p className="text-small text-muted">
             Nothing opened? You probably need the app first. Install Raydio from
             Google Play, then open this invite again to join the channel.
           </p>
@@ -203,17 +214,19 @@ export function JoinInvite({ token }: JoinInviteProps) {
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand"
+            className="group mt-1 inline-flex min-h-11 items-center gap-1 text-small font-semibold text-primary"
           >
             Open Play Store listing
-            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+            <Ion
+              name="arrow-forward"
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
           </a>
         </div>
       )}
 
-      <p className="mt-8 break-all font-mono text-xs text-faint">
-        {webUrl}
-      </p>
-    </div>
+      <p className="mt-8 break-all text-caption text-faint">{webUrl}</p>
+    </Card>
   );
 }

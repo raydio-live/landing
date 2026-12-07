@@ -12,12 +12,18 @@ export function CopyButton({
   text,
   label = "Copy link",
   copiedLabel = "Copied",
+  status = "Link copied to clipboard",
+  size = "md",
   onCopy,
   className = "",
 }: {
   text: string;
   label?: string;
   copiedLabel?: string;
+  /** What screen readers hear once the copy lands. */
+  status?: string;
+  /** "lg" meets the 44px touch target on its own. */
+  size?: "md" | "lg";
   onCopy?: () => void;
   className?: string;
 }) {
@@ -46,7 +52,7 @@ export function CopyButton({
         onClick={copy}
         transition={{ duration: 0.15, ease: "easeOut" }}
         style={{ borderRadius: 999 }}
-        className={`inline-flex min-h-10 shrink-0 items-center justify-center overflow-hidden px-4 text-caption font-semibold text-white transition-colors ${
+        className={`inline-flex ${size === "lg" ? "min-h-11" : "min-h-10"} shrink-0 items-center justify-center overflow-hidden px-4 text-caption font-semibold text-white transition-colors ${
           copied ? "bg-deep" : "bg-primary hover:bg-primary-hover"
         } active:scale-98 ${className}`.trim()}
       >
@@ -67,7 +73,7 @@ export function CopyButton({
         </motion.span>
       </motion.button>
       <span className="sr-only" role="status">
-        {copied ? "Link copied to clipboard" : ""}
+        {copied ? status : ""}
       </span>
     </>
   );

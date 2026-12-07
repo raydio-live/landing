@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: "Delete Account — Raydio",
   description:
     "How to delete your Raydio account, what data is removed, and retention after deletion.",
-  alternates: { canonical: "https://raydio.live/delete-account" },
+  alternates: { canonical: "https://www.raydio.live/delete-account" },
 };
 
-const LAST_UPDATED = "August 2, 2026";
+const LAST_UPDATED = "December 7, 2026";
 
 export default function DeleteAccountPage() {
   return (
@@ -51,6 +51,17 @@ export default function DeleteAccountPage() {
           Deletion applies to active systems as described in our{" "}
           <a href="/privacy">Privacy Policy</a>.
         </p>
+      </LegalSection>
+
+      <LegalSection title="What is kept">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Your account record, marked as deleted</li>
+          <li>Requests you sent through Contact us in the app</li>
+          <li>
+            Audio files of your messages, until they expire. Audio files are
+            deleted automatically within 7 days.
+          </li>
+        </ul>
       </LegalSection>
 
       <LegalSection title="Retention after deletion">

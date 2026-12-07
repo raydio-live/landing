@@ -17,12 +17,17 @@ const trustPoints: { icon: IonName; title: string; description: string }[] = [
   {
     icon: "key-outline",
     title: "Email OTP login",
-    description: "Sign in with a one-time code. No passwords to leak, no social graph required.",
+    description: "Sign in with a 6-digit code sent to your email. No password to leak, no social graph required.",
   },
   {
     icon: "people-outline",
     title: "Built for your crew",
     description: "Invite the people you work with. Simple profiles, clear identity on the channel.",
+  },
+  {
+    icon: "shield-checkmark-outline",
+    title: "Owners stay in control",
+    description: "Remove someone, stop an invite link, or delete the channel, any time.",
   },
 ];
 

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL, FREE_PEOPLE_LIMIT } from "../lib/plan";
 import { PLAY_STORE_URL } from "../lib/store";
 import { ButtonLink, MicChip } from "./ui/button";
 import { Reveal } from "./ui/reveal";
@@ -9,7 +10,7 @@ import { Reveal } from "./ui/reveal";
  */
 export function CtaBand() {
   return (
-    <div className="bg-background pb-24 lg:pb-32">
+    <div className="bg-background py-24 lg:py-32">
       <div className="container-page">
         <Reveal>
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0753c4] px-6 py-20 text-center sm:px-12 md:py-24 lg:rounded-[2.5rem] lg:py-28">
@@ -48,12 +49,12 @@ export function CtaBand() {
             </div>
 
             <p className="mt-8 text-small text-[#c4dbff]">
-              Free to start · iOS coming soon ·{" "}
+              Free for up to {FREE_PEOPLE_LIMIT} people · iOS coming soon ·{" "}
               <a
-                href="mailto:hello@raydio.live"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
               >
-                hello@raydio.live
+                {CONTACT_EMAIL}
               </a>
             </p>
           </div>

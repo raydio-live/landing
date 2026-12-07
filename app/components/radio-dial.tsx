@@ -13,6 +13,7 @@ const channels = [
   { id: "use-cases", label: "Use cases" },
   { id: "private", label: "Privacy" },
   { id: "join", label: "Join a channel" },
+  { id: "plan", label: "Free plan" },
   { id: "download", label: "Get the app" },
 ];
 

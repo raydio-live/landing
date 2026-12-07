@@ -1,32 +1,39 @@
 # Raydio
 
 > Raydio is a realtime push-to-talk (walkie-talkie) app for teams. Create a
-> channel, invite your crew, hold to talk, and be heard instantly. Free to
-> start; first channel live in under a minute.
+> channel, invite your crew, hold to talk, and be heard instantly. Free for up
+> to 20 people; first channel live in under a minute.
 
 ## Core
 
-- [Home](https://raydio.live): Instant walkie-talkie for teams. Your team's radio, in your pocket.
-- [How it works](https://raydio.live/#how-it-works): Live in three moves — create or join a channel, hold to talk, everyone hears you live.
-- [Features](https://raydio.live/#features): Everything you need, nothing you don't.
-- [Use cases](https://raydio.live/#use-cases): One channel, every crew.
-- [Join a channel](https://raydio.live/#join): Got a link? You're in. Channel links like `raydio.live/j/…` open the app and drop you straight into the channel.
+- [Home](https://www.raydio.live): Instant walkie-talkie for teams. Your team's radio, in your pocket.
+- [How it works](https://www.raydio.live/#how-it-works): Live in three moves. From sign-up to talking on the channel in under a minute.
+- [Features](https://www.raydio.live/#features): Everything you need, nothing you don't.
+- [Use cases](https://www.raydio.live/#use-cases): One channel, every crew.
+- [Join a channel](https://www.raydio.live/#join): Got a link? You're in. Channel links like `raydio.live/j/…` open the app and drop you straight into the channel.
+- [Free plan](https://www.raydio.live/#plan): Unlimited channels and up to 20 people across your channels. Bigger team? Contact us.
 - [Get the app](https://play.google.com/store/apps/details?id=live.raydio.app): Android app on Google Play. iOS coming soon.
 
 ## Features
 
-- Push-to-talk: hold the button, speak, release. Instant voice — no dialing, no ringing.
-- Live listen mode: stay connected to the room while you work.
-- Channels and members: group radios for your team on the same frequency.
-- Invite links: share a link and teammates join with no complicated onboarding.
-- One speaker at a time: turn-taking keeps the channel clear.
-- Profile identity: simple names so teammates always know who is talking.
+- Push-to-talk: hold the button, speak, release. Instant voice, no dialing, no ringing.
+- Radio stays on: leave the screen or lock your phone and you still hear the crew. On Android the phone wakes, plays each message from the first word, and the lock screen shows who is talking.
+- One speaker at a time: turn-taking keeps the channel clear. A turn runs up to 45 seconds.
+- Channels and members: group radios for your team, everyone on the same frequency.
+- Invite links: share a link or code. The owner chooses how long it works (1 hour, 2 hours, 24 hours or 7 days) and how many people can use it (10, 40, 100 or unlimited), and can stop it any time. People can also be added by their Raydio ID, or join by pasting the link or code in the app (Join with code).
+- Who's on, who heard: an "On radio" badge shows whose radio is on. After you talk you see who heard it, like "Heard by 5 of 5". The channel owner can tap Call everyone to ring people whose radio is off, once a minute.
 
 ## How it works
 
-1. Create or join a channel. Sign in with email (one-time code, no password).
-2. Hold to talk. Press and hold the button, speak, release when done.
-3. Everyone hears you live. Low-latency voice, one speaker at a time.
+1. Tap an invite link. Start a channel for your crew, or open the link you were sent. Sign in with a 6-digit email code: no password, no social login.
+2. You're on the channel. You land straight in your crew's channel. No hardware, no call setup, usually under a minute.
+3. Hold to talk. Press, speak, release. Low-latency voice, one speaker at a time, so the channel stays clear.
+
+## Free plan
+
+- Anyone can create channels, as many as they like, with no approval.
+- An owner can have up to 20 different people across all the channels they own. The owner is not counted, and a person counts once however many of that owner's channels they are in.
+- Need more people, or a management dashboard? In the app, tap "Need more? Contact us" under Profile > Your team, or email <hello@raydio.live>.
 
 ## Use cases
 
@@ -39,13 +46,12 @@
 ## Trust and privacy
 
 - Member-only channels: private to your group, no public feed.
-- Email OTP login: no passwords to leak, no social graph required.
-- [Privacy](https://raydio.live/privacy)
-- [Privacy Policy](https://raydio.live/privacy-policy)
-- [Terms](https://raydio.live/terms)
-- [Delete account](https://raydio.live/delete-account)
+- Email code login: a 6-digit code, no password to leak, no social graph required.
+- Owners stay in control: remove someone, stop an invite link, or delete the channel, any time.
+- [Privacy](https://www.raydio.live/privacy)
+- [Terms](https://www.raydio.live/terms)
+- [Delete account](https://www.raydio.live/delete-account)
 
 ## Contact
 
 - Email: <hello@raydio.live>
-- API: <https://api.raydio.live>

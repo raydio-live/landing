@@ -7,6 +7,7 @@ const footerLinks: Record<string, FooterLink[]> = {
   Product: [
     { label: "Features", href: "/#features" },
     { label: "How it works", href: "/#how-it-works" },
+    { label: "Free plan", href: "/#plan" },
     { label: "Join channel", href: "/#join" },
   ],
   Legal: [
@@ -66,9 +67,8 @@ export function Footer({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-7 text-caption text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-line py-7 text-caption text-faint">
           <p>&copy; {new Date().getFullYear()} Raydio. All rights reserved.</p>
-          <p>Live voice first. Recording &amp; history coming later.</p>
         </div>
       </div>
     </footer>

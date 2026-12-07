@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { clock, Count, Phone, Roll, Stage, States, type Act } from "../../../stageshow/kit";
+import { TALK_TURN_SECONDS } from "../../lib/plan";
 import { Ion } from "../ui/ionicons";
 import "./hero-stage.css";
 
@@ -30,8 +31,8 @@ type Mode = "ready" | "onAir" | "busy";
 /** heard: listeners who have heard my last message so far (0 = no receipt). */
 type S = { mode: Mode; secs: number; held: boolean; heard: number };
 
-const START: S = { mode: "ready", secs: 30, held: false, heard: 0 };
-const POSTER: S = { mode: "onAir", secs: 27, held: true, heard: 0 };
+const START: S = { mode: "ready", secs: TALK_TURN_SECONDS, held: false, heard: 0 };
+const POSTER: S = { mode: "onAir", secs: TALK_TURN_SECONDS - 3, held: true, heard: 0 };
 
 const REST = { wide: { x: 430, y: 670 }, compact: { x: 266, y: 486 } };
 
@@ -57,17 +58,17 @@ const script = async (a: Act<S>) => {
   // drag has no travel; it only keeps the finger down.
   a.mark("press");
   let start = 0;
-  let shown = 30;
+  let shown = TALK_TURN_SECONDS;
   const hold = a.drag(
     at,
     () => {
       const now = clock.now();
       if (!start) {
         start = now;
-        a.put({ mode: "onAir", secs: 30 });
+        a.put({ mode: "onAir", secs: TALK_TURN_SECONDS });
         return;
       }
-      const left = 30 - Math.floor((now - start) / 1000);
+      const left = TALK_TURN_SECONDS - Math.floor((now - start) / 1000);
       if (left !== shown) {
         shown = left;
         a.put({ secs: left });
@@ -102,7 +103,7 @@ const script = async (a: Act<S>) => {
   a.put({ heard: 0 });
   await a.wait(700);
   // The countdown only shows on air; reset it while it is hidden.
-  await a.snap({ secs: 30 });
+  await a.snap({ secs: TALK_TURN_SECONDS });
   await a.move(a.layout === "compact" ? REST.compact : REST.wide);
   await a.wait(300);
 };
@@ -221,7 +222,7 @@ function TalkScreen({ s }: { s: S }) {
 }
 
 const LABEL =
-  "Raydio's talk screen on an Android phone, channel Ops Crew. A thumb holds the talk button: \u201cYou are talking, everyone can hear you\u201d, with a 30-second countdown. On release the receipt reads \u201cHeard by 3 of 3\u201d. Then Marcus talks and the button says Wait.";
+  `Raydio's talk screen on an Android phone, channel Ops Crew. A thumb holds the talk button: \u201cYou are talking, everyone can hear you\u201d, with a ${TALK_TURN_SECONDS}-second countdown. On release the receipt reads \u201cHeard by 3 of 3\u201d. Then Marcus talks and the button says Wait.`;
 
 export function HeroStage() {
   // WCAG 2.2.2: a looping demo gets a pause. Paused, the stage holds its
