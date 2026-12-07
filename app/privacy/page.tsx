@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: "Privacy Policy — Raydio",
   description:
     "How Raydio collects, uses, and protects your personal information.",
-  alternates: { canonical: "https://raydio.live/privacy" },
+  alternates: { canonical: "https://www.raydio.live/privacy" },
 };
 
-const LAST_UPDATED = "July 30, 2026";
+const LAST_UPDATED = "December 7, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           This Privacy Policy describes how <strong>Raydio</strong> (“Raydio”,
           “we”, “us”, or “our”) collects, uses, stores, and shares information
           when you use the Raydio mobile applications, website at{" "}
-          <a href="https://raydio.live">raydio.live</a>, related APIs, and other
+          <a href="https://www.raydio.live">raydio.live</a>, related APIs, and other
           services we operate (together, the “Service”).
         </p>
         <p>
@@ -54,30 +54,49 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>Channel and social graph data.</strong> We store channel names
-          and identifiers, membership and ownership roles, join tokens/links you
-          use or create, and related requests (for example, requests for
-          permission to create channels).
+          and identifiers, membership and ownership roles, and the invite links
+          and codes you use or create, including how long each link works and
+          how many people can use it.
         </p>
         <p>
           <strong>Live audio / push-to-talk.</strong> Raydio is a live voice
           (walkie-talkie style) product. When you talk, your device captures
-          microphone audio and transmits it in real time to other participants in
-          the channel via our realtime infrastructure. Live audio is processed to
-          deliver the call experience. We do not market Raydio as a permanent
-          voice-message archive; recording and history features, if introduced
-          later, will be disclosed in-product and in an updated policy.
+          microphone audio and sends it to the other people in the channel.
+          Each message passes through our servers, is held
+          briefly so phones that wake late can play it from the start, and is
+          saved as an audio file for up to 7 days, then deleted automatically.
+          There is no in-app history of past messages.
+        </p>
+        <p>
+          <strong>Playback data.</strong> We record which phones played each
+          message. This is kept for 1 day.
         </p>
         <p>
           <strong>Push notification data.</strong> With your permission, we
           collect device push tokens (for example Expo / Firebase Cloud Messaging
-          tokens) so we can send notifications related to the Service (such as
-          channel or session alerts).
+          tokens, and Apple push tokens on iPhone) so we can send notifications
+          related to the Service (such as channel or session alerts).
         </p>
         <p>
-          <strong>Device and usage data.</strong> We may collect app version,
-          device/OS type, crash or diagnostic logs, IP address, approximate
-          network information, and timestamps of API requests needed to operate,
-          secure, and debug the Service.
+          <strong>Device and usage data.</strong> We collect a device ID, your
+          phone&rsquo;s make and model, operating system version, and app
+          version. We may also collect crash or diagnostic logs, IP address,
+          approximate network information, and timestamps of API requests needed
+          to operate, secure, and debug the Service.
+        </p>
+        {/* TODO(owner): confirm PostHog analytics and crash reporting are
+            switched on in the Play Store and TestFlight builds before
+            publishing this paragraph. */}
+        <p>
+          <strong>Analytics and crash reports.</strong> We use PostHog to
+          collect analytics about how the app is used and reports when the app
+          crashes.
+        </p>
+        <p>
+          <strong>Contact us requests.</strong> If you send a request through
+          Contact us in the app, we receive what you need and your team size,
+          plus your use case, company, phone number and message if you choose
+          to add them.
         </p>
         <p>
           <strong>Communications.</strong> If you email us, we receive the
@@ -98,7 +117,7 @@ export default function PrivacyPage() {
           <li>Send transactional messages (OTP emails) and optional push alerts</li>
           <li>Secure the Service, prevent abuse, and enforce our Terms</li>
           <li>Operate, maintain, measure, and improve the Service</li>
-          <li>Respond to support requests and legal obligations</li>
+          <li>Respond to support and Contact us requests, and legal obligations</li>
         </ul>
         <p>
           Legal bases (where applicable, e.g. GDPR-style frameworks) include:
@@ -118,8 +137,9 @@ export default function PrivacyPage() {
           <li>
             <strong>Service providers / processors.</strong> Hosting, API,
             email delivery, push notification (e.g. Expo, Firebase Cloud
-            Messaging), and realtime audio infrastructure providers that process
-            data on our instructions.
+            Messaging, Apple Push Notification service), analytics and crash
+            reporting (PostHog), and realtime audio infrastructure providers that
+            process data on our instructions.
           </li>
           <li>
             <strong>Other users.</strong> Profile and channel information you
@@ -171,6 +191,11 @@ export default function PrivacyPage() {
           needed to provide the Service. Soft-deleted accounts and related data
           may be retained for a limited period for security, fraud prevention,
           backup integrity, or legal compliance, then deleted or anonymized.
+        </p>
+        <p>
+          Audio files of messages are kept for up to 7 days, then deleted
+          automatically. Records of which phones played a message are kept for
+          1 day.
         </p>
         <p>
           Push tokens are kept while associated with an active device/session and
@@ -240,7 +265,8 @@ export default function PrivacyPage() {
       <LegalSection title="13. Third-party services">
         <p>
           Raydio relies on infrastructure providers for hosting, authentication
-          email, push delivery, and realtime media. Those providers process data
+          email, push delivery, analytics and crash reporting, and realtime
+          media. Those providers process data
           under their own terms and privacy policies when they act as independent
           controllers, or under our instructions when they act as processors.
         </p>
@@ -250,7 +276,7 @@ export default function PrivacyPage() {
         <p>
           We may update this Privacy Policy from time to time. We will post the
           updated version at{" "}
-          <a href="https://raydio.live/privacy">raydio.live/privacy</a> and
+          <a href="https://www.raydio.live/privacy">raydio.live/privacy</a> and
           revise the “Last updated” date. Material changes may also be
           communicated in-app or by email where appropriate. Continued use of the
           Service after an update means you accept the revised policy, to the
@@ -264,7 +290,7 @@ export default function PrivacyPage() {
           <br />
           Email: <a href="mailto:hello@raydio.live">hello@raydio.live</a>
           <br />
-          Website: <a href="https://raydio.live">https://raydio.live</a>
+          Website: <a href="https://www.raydio.live">https://www.raydio.live</a>
         </p>
       </LegalSection>
     </LegalDoc>

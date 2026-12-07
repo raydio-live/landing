@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["277N8876CJ.live.raydio.app"],
+        "components": [{ "/": "/j/*" }]
+      }
+    ]
+  }
+}

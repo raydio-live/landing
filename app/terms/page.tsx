@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { LegalDoc, LegalSection } from "../components/legal-doc";
+import { CONTACT_EMAIL, FREE_PEOPLE_LIMIT } from "../lib/plan";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Raydio",
   description: "Terms and conditions for using the Raydio service.",
-  alternates: { canonical: "https://raydio.live/terms" },
+  alternates: { canonical: "https://www.raydio.live/terms" },
 };
 
-const LAST_UPDATED = "July 30, 2026";
+const LAST_UPDATED = "December 7, 2026";
 
 export default function TermsPage() {
   return (
@@ -16,7 +17,7 @@ export default function TermsPage() {
         <p>
           These Terms of Service (“Terms”) govern your access to and use of
           Raydio’s mobile apps, website at{" "}
-          <a href="https://raydio.live">raydio.live</a>, APIs, and related
+          <a href="https://www.raydio.live">raydio.live</a>, APIs, and related
           services (the “Service”). By creating an account, accessing, or using
           the Service, you agree to these Terms and our{" "}
           <a href="/privacy">Privacy Policy</a>.
@@ -108,8 +109,10 @@ export default function TermsPage() {
           </li>
         </ul>
         <p>
-          Live audio is ephemeral by default for the current product experience.
-          You are solely responsible for what you say and for complying with
+          Each message passes through our servers, is held
+          briefly so phones that wake late can play it from the start, and is
+          saved as an audio file for up to 7 days, then deleted automatically.
+          There is no in-app history of past messages. You are solely responsible for what you say and for complying with
           applicable wiretapping, consent-to-record, and communications laws in
           your jurisdiction.
         </p>
@@ -177,10 +180,17 @@ export default function TermsPage() {
 
       <LegalSection title="11. Fees">
         <p>
-          Raydio may currently offer free access to all or part of the Service.
-          We may introduce paid plans, limits, or fees later. If we do, we will
-          disclose pricing and any material changes before charging you. Taxes
-          may apply where required.
+          Raydio is free to use. You can create as many channels as you like,
+          and have up to {FREE_PEOPLE_LIMIT} people across the channels you own.
+          You are not counted, and a person counts once however many of your
+          channels they are in. More people are available on request: use
+          Contact us in the app or email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+        <p>
+          There are no paid plans today. If we introduce paid plans or fees
+          later, we will disclose pricing and any material changes before
+          charging you. Taxes may apply where required.
         </p>
       </LegalSection>
 
@@ -255,7 +265,7 @@ export default function TermsPage() {
       <LegalSection title="17. Changes to the Terms">
         <p>
           We may update these Terms from time to time. We will post the updated
-          Terms at <a href="https://raydio.live/terms">raydio.live/terms</a> and
+          Terms at <a href="https://www.raydio.live/terms">raydio.live/terms</a> and
           update the “Last updated” date. If changes are material, we may provide
           additional notice. Continued use after the effective date constitutes
           acceptance of the updated Terms, except where applicable law requires
@@ -294,7 +304,7 @@ export default function TermsPage() {
           <br />
           Email: <a href="mailto:hello@raydio.live">hello@raydio.live</a>
           <br />
-          Website: <a href="https://raydio.live">https://raydio.live</a>
+          Website: <a href="https://www.raydio.live">https://www.raydio.live</a>
         </p>
       </LegalSection>
     </LegalDoc>

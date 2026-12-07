@@ -2,6 +2,7 @@ import { BuiltFor } from "./components/built-for";
 import { CtaBand } from "./components/cta-band";
 import { Features } from "./components/features";
 import { Footer } from "./components/footer";
+import { FreePlan } from "./components/free-plan";
 import { Header } from "./components/header";
 import { Hero } from "./components/hero";
 import { HowItWorks } from "./components/how-it-works";
@@ -16,7 +17,8 @@ import { UseCases } from "./components/use-cases";
  * and every block sits on the same container as the header.
  *   Hero (blue wash) → audiences (white) → how it works (white, hairline
  *   above) → features (tint) → use cases (white) → privacy (tint) →
- *   join (white) → call to action (blue panel) → footer
+ *   join (white) → free plan (tint) → call to action (blue panel on
+ *   white) → footer
  */
 export default function Home() {
   return (
@@ -39,6 +41,9 @@ export default function Home() {
         </div>
         <div id="join" className="scroll-mt-20">
           <JoinChannel />
+        </div>
+        <div id="plan" className="scroll-mt-20">
+          <FreePlan />
         </div>
         <div id="download" className="scroll-mt-20">
           <CtaBand />

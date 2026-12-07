@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RaydioWordmark } from "../../components/logo";
 import { Footer } from "../../components/footer";
-import { PageFrame } from "../../components/ui/page-frame";
 import { JoinInvite } from "../../components/join-invite";
 import { PLAY_STORE_URL } from "../../lib/store";
 
@@ -50,30 +49,30 @@ export default async function JoinTokenPage({ params }: Props) {
   const { token } = await params;
 
   return (
-    <PageFrame>
-      <header className="border-b border-line bg-background">
-        <div className="flex h-14 items-center justify-between px-6 sm:px-10">
-          <Link href="/" className="flex items-center gap-2" aria-label="Raydio home">
+    <div className="flex min-h-dvh w-full flex-col bg-background">
+      <header className="border-b border-line bg-white/85 backdrop-blur-xl">
+        <div className="container-page flex h-[4.5rem] items-center justify-between">
+          <Link href="/" className="-m-2 flex items-center rounded-xl p-2" aria-label="Raydio home">
             <RaydioWordmark />
           </Link>
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-mist hover:text-foreground"
-          >
+          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-primary h-11 px-5 text-small">
             Get the app
           </a>
         </div>
       </header>
 
-      <main className="border-b border-line bg-mist/50">
-        <div className="px-6 py-16 sm:px-10 sm:py-24">
+      {/* The hero's blue wash, so the invite reads as part of the same site. */}
+      <main className="relative isolate flex-1 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-linear-to-b from-[#eaf2ff] via-[#f3f7ff] to-[#f8fbff]" />
+          <div className="absolute left-1/2 top-[-14rem] h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(19,131,249,0.2),transparent)]" />
+        </div>
+        <div className="container-page py-14 sm:py-24">
           <JoinInvite token={token} />
         </div>
       </main>
 
       <Footer />
-    </PageFrame>
+    </div>
   );
 }

@@ -2,8 +2,10 @@
 
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
+import { TALK_TURN_SECONDS } from "../lib/plan";
 import { CopyButton } from "./ui/copy-button";
 import { HoldButton } from "./ui/hold-button";
+import { Ion } from "./ui/ionicons";
 import { Highlight } from "./ui/highlight";
 import { LiveBars } from "./ui/live-bars";
 import { Reveal } from "./ui/reveal";
@@ -37,7 +39,7 @@ function PushToTalkVisual() {
   );
 }
 
-/** A real switch: the channel stays open while it's on. */
+/** A real switch: the radio keeps playing while it's on, screen locked or not. */
 function ListenVisual() {
   const [on, setOn] = useState(true);
   return (
@@ -45,15 +47,16 @@ function ListenVisual() {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-small font-semibold text-heading">Radio on</p>
-          <p className="mt-0.5 text-caption text-faint">
-            <TextRoll text={on ? "Ops Crew · live" : "Paused"} />
+          <p className="mt-0.5 flex items-center gap-1.5 text-caption text-faint">
+            <Ion name="lock-closed-outline" size={13} />
+            <TextRoll text={on ? "Screen locked · listening" : "Radio off"} />
           </p>
         </div>
         <button
           type="button"
           role="switch"
           aria-checked={on}
-          aria-label="Live listen mode (demo)"
+          aria-label="Radio on (demo)"
           onClick={() => setOn((v) => !v)}
           className={`relative flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-200 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] ${
             on ? "justify-end bg-primary" : "justify-start bg-line-strong"
@@ -143,43 +146,85 @@ function ChannelsVisual() {
   );
 }
 
+/** The link, then the two limits the owner picked for it. */
 function InviteVisual() {
   return (
-    <div className="flex w-full items-center gap-2 rounded-full bg-white p-1.5 pl-5 ring-1 ring-line">
-      <p className="min-w-0 flex-1 truncate font-mono text-caption text-heading">
-        raydio.live/j/<span className="text-primary">stage-left</span>
-      </p>
-      <CopyButton text="https://raydio.live/j/stage-left" />
+    <div className="w-full space-y-3">
+      <div className="flex w-full items-center gap-2 rounded-full bg-white p-1.5 pl-5 ring-1 ring-line">
+        <p className="min-w-0 flex-1 truncate font-mono text-caption text-heading">
+          raydio.live/j/<span className="text-primary">stage-left</span>
+        </p>
+        <CopyButton text="https://www.raydio.live/j/stage-left" />
+      </div>
+      <ul className="flex flex-wrap gap-2 text-[0.75rem] font-medium text-deep">
+        <li className="inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-3 ring-1 ring-line">
+          <Ion name="hourglass-outline" size={13} className="text-primary" />
+          Works for 24 hours
+        </li>
+        <li className="inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-3 ring-1 ring-line">
+          <Ion name="people-outline" size={13} className="text-primary" />
+          40 people can join
+        </li>
+      </ul>
     </div>
   );
 }
 
 const members = ["Priya", "Leo", "Marcus", "Nia", "Alex"];
+/** Nia's radio is off until "Call everyone" rings her. */
+const RINGING = 3;
 
-/** Member statuses change with the same vertical roll as the dial label. */
-function ProfileVisual() {
-  const ref = useRef<HTMLUListElement>(null);
-  const tick = useTicker(ref, 2600);
+/**
+ * The team list as the app draws it: "On radio" badges, the receipt on your
+ * last message, and the owner's "Call everyone" ringing the one radio that's
+ * off until it comes on.
+ */
+function WhoIsOnVisual() {
+  const ref = useRef<HTMLDivElement>(null);
+  const tick = useTicker(ref, 2200);
+  const step = tick % 3; // 0: off, 1: ringing, 2: on radio
 
   return (
-    <ul ref={ref} className={`${PANEL} grid gap-1 p-2.5 sm:grid-cols-2`} aria-hidden="true">
-      {members.map((name, i) => (
-        <li key={name} className="flex items-center gap-3 rounded-xl px-3 py-2">
-          <span
-            className={`grid size-8 place-items-center rounded-full text-[0.75rem] font-semibold ${
-              i === 2 ? "bg-primary text-white" : "bg-mist text-deep"
-            }`}
-          >
-            {name[0]}
-          </span>
-          <span className="text-caption font-medium text-heading">{name}</span>
-          <TextRoll
-            text={(tick + i) % 2 === 0 ? "Radio on" : "Listening"}
-            className="ml-auto text-[0.75rem] font-medium text-faint"
-          />
-        </li>
-      ))}
-    </ul>
+    <div ref={ref} className="w-full space-y-3" aria-hidden="true">
+      <ul className={`${PANEL} grid gap-1 p-2.5 sm:grid-cols-2`}>
+        {members.map((name, i) => {
+          const ringing = i === RINGING && step === 1;
+          const on = i !== RINGING || step === 2;
+          return (
+            <li key={name} className="flex items-center gap-3 rounded-xl px-3 py-2">
+              <span
+                className={`grid size-8 shrink-0 place-items-center rounded-full text-[0.75rem] font-semibold transition-colors duration-300 ${
+                  on ? "bg-mist text-deep" : "bg-white text-faint ring-1 ring-inset ring-line-strong"
+                }`}
+              >
+                {name[0]}
+              </span>
+              <span className="text-caption font-medium text-heading">{name}</span>
+              <TextRoll
+                text={ringing ? "Ringing" : on ? "On radio" : "Radio off"}
+                className={`ml-auto rounded-full px-2 py-0.5 text-[0.75rem] font-semibold ${
+                  on ? "bg-brand-tint text-deep" : "text-faint"
+                }`}
+              />
+            </li>
+          );
+        })}
+      </ul>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+        <p className="flex items-center gap-1.5 text-caption font-medium text-deep">
+          <Ion name="checkmark-done" size={16} className="text-primary" />
+          Heard by 4 of 5
+        </p>
+        <span
+          className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[0.75rem] font-semibold transition-colors duration-300 ${
+            step === 1 ? "bg-navy text-white" : "bg-primary text-white"
+          }`}
+        >
+          <Ion name="megaphone-outline" size={14} />
+          Call everyone
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -209,15 +254,15 @@ export function Features() {
         <Tile
           className="lg:col-span-2"
           delay={0.06}
-          title="Live listen mode"
-          description="Stay connected to the room while you work. The channel is always ready."
+          title="Radio stays on"
+          description="Leave the screen or lock your phone and you still hear the crew. On Android the phone wakes, plays each message from the first word, and the lock screen shows who’s talking."
         >
           <ListenVisual />
         </Tile>
         <Tile
           className="lg:col-span-2"
           title="One speaker at a time"
-          description="Turn-taking keeps the channel clear when the whole crew is on."
+          description={`Turn-taking keeps the channel clear when the whole crew is on. A turn runs up to ${TALK_TURN_SECONDS} seconds.`}
         >
           <TurnTakingVisual />
         </Tile>
@@ -233,7 +278,7 @@ export function Features() {
           className="lg:col-span-2"
           delay={0.12}
           title="Invite links"
-          description="Share a link and they’re in. No complicated onboarding."
+          description="Share a link or code. Choose how long it works, from 1 hour to 7 days, and how many people can use it, from 10 to unlimited. Stop it any time."
         >
           <InviteVisual />
         </Tile>
@@ -242,14 +287,21 @@ export function Features() {
       <Reveal variant="blur" className="mt-5">
         <article className="grid grid-cols-1 items-center gap-2 rounded-[1.75rem] bg-white p-2 shadow-card lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="rounded-[1.25rem] bg-[linear-gradient(180deg,#eef4ff,#f6f9ff)] p-5 sm:p-6">
-            <ProfileVisual />
+            <WhoIsOnVisual />
           </div>
           <div className="px-5 pb-6 pt-4 sm:px-6 lg:px-10 lg:py-6">
             <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em] text-heading">
-              Profile identity
+              Who&rsquo;s on, who heard
             </h3>
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-              Simple names so teammates always know who&rsquo;s talking.
+              An &ldquo;On radio&rdquo; badge shows whose radio is on. After you
+              talk you see who heard it, like &ldquo;Heard by 5 of 5&rdquo;. If
+              radios are off, the channel owner can tap Call everyone to ring
+              them, once a minute.
+            </p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+              Everyone gets a Raydio ID to share, so an owner can add people by
+              ID as well as by link.
             </p>
           </div>
         </article>
