@@ -1,10 +1,10 @@
 import { Ion, type IonName } from "./ui/ionicons";
 
 const audiences: { icon: IonName; name: string; note: string }[] = [
+  { icon: "construct-outline", name: "Construction", note: "Sites & contractors" },
   { icon: "cube-outline", name: "Field ops", note: "Warehouses & delivery" },
   { icon: "megaphone-outline", name: "Event crews", note: "Stages & venues" },
   { icon: "stopwatch-outline", name: "Coaching staff", note: "Sidelines & practice" },
-  { icon: "car-outline", name: "Road trips", note: "Convoys & weekends" },
 ];
 
 /** Static on purpose: it sits at the fold, so it paints with the hero. */
@@ -13,7 +13,7 @@ export function BuiltFor() {
     <div className="bg-background py-14 md:py-16">
       <div className="container-page flex flex-col items-center gap-9 xl:flex-row xl:gap-14">
         <p className="max-w-[12rem] shrink-0 text-center text-small font-medium text-faint xl:text-left">
-          Built for crews who coordinate live
+          Built for crews who work on the move
         </p>
         <ul className="grid w-full max-w-[40rem] grid-cols-2 gap-x-6 gap-y-8 lg:max-w-none lg:grid-cols-4 xl:gap-0">
           {audiences.map((a) => (

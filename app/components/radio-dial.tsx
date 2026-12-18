@@ -10,6 +10,7 @@ const channels = [
   { id: "top", label: "Home" },
   { id: "how-it-works", label: "How it works" },
   { id: "features", label: "Features" },
+  { id: "reports", label: "Reports" },
   { id: "use-cases", label: "Use cases" },
   { id: "private", label: "Privacy" },
   { id: "join", label: "Join a channel" },

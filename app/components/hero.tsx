@@ -1,11 +1,11 @@
-import { FREE_PEOPLE_LIMIT } from "../lib/plan";
+import { FREE_PEOPLE_LIMIT, REPORTS_STATUS } from "../lib/plan";
 import { PLAY_STORE_URL } from "../lib/store";
 import { ButtonLink, MicChip } from "./ui/button";
 import { Highlight } from "./ui/highlight";
 import { Ion } from "./ui/ionicons";
 import { HeroStage } from "./hero-stage/hero-stage";
 
-const proof = [`Free for up to ${FREE_PEOPLE_LIMIT} people`, "Live in under a minute", "Private channels"];
+const proof = [`Free for up to ${FREE_PEOPLE_LIMIT} people`, "Live in under a minute", "On Android"];
 
 /**
  * Copy on the left, the real talk screen on the right. The phone is pinned
@@ -23,22 +23,33 @@ export function Hero() {
 
       <div className="container-page grid grid-cols-1 items-center gap-y-14 pt-32 md:pt-36 xl:grid-cols-[minmax(0,1fr)_35rem] xl:gap-x-16 xl:pt-[7.5rem]">
         <div className="mx-auto max-w-[34rem] text-center xl:mx-0 xl:pb-16 xl:text-left">
-          <p className="inline-flex h-8 items-center gap-2 rounded-full bg-white/80 pl-1.5 pr-3.5 text-caption font-medium text-muted shadow-card ring-1 ring-line">
+          {/* The radio is the product you download today; reports are the
+              next piece, so the pill names their status and links to them. */}
+          <a
+            href="#reports"
+            className="group inline-flex h-8 items-center gap-2 rounded-full bg-white/80 pl-1.5 pr-2.5 text-caption font-medium text-muted shadow-card ring-1 ring-line transition-shadow hover:ring-line-strong"
+          >
             <span className="flex h-5 items-center rounded-full bg-primary px-2 text-[0.6875rem] font-semibold tracking-[0.01em] text-white">
-              New
+              {REPORTS_STATUS}
             </span>
-            Now on Android · iOS coming soon
-          </p>
+            Site reports from WhatsApp
+            <Ion
+              name="chevron-forward"
+              size={13}
+              className="text-faint transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </a>
 
           <h1 className="mt-7 text-balance text-display-sm font-semibold text-heading sm:text-[3.5rem] sm:leading-[1.05] xl:text-display">
-            Your team&rsquo;s radio.
+            Talk to your crew.
             <br />
-            <Highlight>In your pocket.</Highlight>
+            <Highlight>Know every site.</Highlight>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-[30rem] text-pretty text-lead text-muted xl:mx-0">
-            Raydio is a realtime walkie-talkie app. Open a channel, hold the
-            button and speak. No call setup, no video overhead.
+          <p className="mx-auto mt-6 max-w-[31rem] text-pretty text-lead text-muted xl:mx-0">
+            Raydio is team communication for crews on the job. Hold to talk on
+            a live channel today. Soon, get a report for every day and week
+            from your site&rsquo;s WhatsApp group.
           </p>
 
           <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center xl:justify-start">

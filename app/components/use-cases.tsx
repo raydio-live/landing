@@ -10,6 +10,13 @@ const useCases: {
   channel: string;
 }[] = [
   {
+    icon: "construct-outline",
+    title: "Construction sites",
+    description:
+      "Project managers, site engineers, contractors. Talk across floors on the radio, and turn each site’s WhatsApp group into the day’s report (early access).",
+    channel: "Tower B",
+  },
+  {
     icon: "cube-outline",
     title: "Field teams & ops",
     description: "Warehouses, delivery crews, on-site contractors. Coordinate without stopping work.",

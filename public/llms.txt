@@ -1,14 +1,17 @@
 # Raydio
 
-> Raydio is a realtime push-to-talk (walkie-talkie) app for teams. Create a
-> channel, invite your crew, hold to talk, and be heard instantly. Free for up
-> to 20 people; first channel live in under a minute.
+> Raydio is team communication for crews on the job. Today it is a realtime
+> push-to-talk (walkie-talkie) app: create a channel, invite your crew, hold to
+> talk, and be heard instantly. Free for up to 20 people; first channel live in
+> under a minute. Next: daily and weekly reports from a site's WhatsApp group
+> (early access). Later: chat inside Raydio.
 
 ## Core
 
-- [Home](https://www.raydio.live): Instant walkie-talkie for teams. Your team's radio, in your pocket.
+- [Home](https://www.raydio.live): Team communication for crews. Talk to your crew. Know every site.
 - [How it works](https://www.raydio.live/#how-it-works): Live in three moves. From sign-up to talking on the channel in under a minute.
 - [Features](https://www.raydio.live/#features): Everything you need, nothing you don't.
+- [WhatsApp reports](https://www.raydio.live/#reports): Early access. Your site's WhatsApp group, as a daily report.
 - [Use cases](https://www.raydio.live/#use-cases): One channel, every crew.
 - [Join a channel](https://www.raydio.live/#join): Got a link? You're in. Channel links like `raydio.live/j/…` open the app and drop you straight into the channel.
 - [Free plan](https://www.raydio.live/#plan): Unlimited channels and up to 20 people across your channels. Bigger team? Contact us.
@@ -22,6 +25,22 @@
 - Channels and members: group radios for your team, everyone on the same frequency.
 - Invite links: share a link or code. The owner chooses how long it works (1 hour, 2 hours, 24 hours or 7 days) and how many people can use it (10, 40, 100 or unlimited), and can stop it any time. People can also be added by their Raydio ID, or join by pasting the link or code in the app (Join with code).
 - Who's on, who heard: an "On radio" badge shows whose radio is on. After you talk you see who heard it, like "Heard by 5 of 5". The channel owner can tap Call everyone to ring people whose radio is off, once a minute.
+
+## WhatsApp reports (early access, not yet in the app)
+
+- A project manager exports a site's WhatsApp group (without media) and shares the export to Raydio. Each WhatsApp group maps to one site in Raydio. There is no live connection to WhatsApp: every upload is a manual export.
+- Raydio writes a report for every day and a weekly report: work done, manpower, material, issues and blockers, decisions and approvals, action items, safety, and activity.
+- Exporting again the next day picks up where the last upload stopped: messages already read are skipped, and any day that got new messages is rewritten.
+- Every line in a report links to the messages it came from, and no number appears unless a message states it.
+- Reports can be shared back to WhatsApp as text, an image or a PDF.
+- Photos and voice notes are counted but not read yet.
+- Early access: email <hello@raydio.live>.
+
+## Where Raydio is going
+
+1. Talk (live now): push-to-talk channels.
+2. Reports (early access): daily and weekly reports from a site's WhatsApp group.
+3. Chat (coming later): message your crew in Raydio, so reports need no export.
 
 ## How it works
 
@@ -37,6 +56,7 @@
 
 ## Use cases
 
+- Construction sites: project managers, site engineers, contractors. Talk across floors on the radio; site reports from WhatsApp are in early access.
 - Field teams and ops: warehouses, delivery crews, on-site contractors.
 - Events and venues: stage managers, security, production.
 - Sports coaching: sidelines, dugouts, practice fields.

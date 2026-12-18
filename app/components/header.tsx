@@ -9,8 +9,8 @@ import { Ion } from "./ui/ionicons";
 const navLinks = [
   { id: "how-it-works", label: "How it works" },
   { id: "features", label: "Features" },
+  { id: "reports", label: "Reports" },
   { id: "use-cases", label: "Use cases" },
-  { id: "private", label: "Privacy" },
   { id: "plan", label: "Free plan" },
 ];
 
@@ -71,7 +71,7 @@ export function Header() {
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className="rounded-lg px-3.5 py-2 text-small font-medium text-muted transition-colors hover:text-ink"
+                className="whitespace-nowrap rounded-lg px-2.5 py-2 text-small font-medium text-muted transition-colors hover:text-ink lg:px-3.5"
               >
                 {link.label}
               </a>

@@ -7,6 +7,7 @@ const footerLinks: Record<string, FooterLink[]> = {
   Product: [
     { label: "Features", href: "/#features" },
     { label: "How it works", href: "/#how-it-works" },
+    { label: "Reports", href: "/#reports" },
     { label: "Free plan", href: "/#plan" },
     { label: "Join channel", href: "/#join" },
   ],
@@ -32,8 +33,8 @@ export function Footer({ className = "" }: { className?: string }) {
               <span className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink">Raydio</span>
             </Link>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted">
-              Instant push-to-talk for teams. Your crew&rsquo;s radio, in your
-              pocket.
+              Team communication for crews on the job. Push-to-talk today,
+              site reports from WhatsApp next, then chat.
             </p>
           </div>
 
