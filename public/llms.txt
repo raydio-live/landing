@@ -1,33 +1,49 @@
 # Raydio
 
-> Raydio is a realtime push-to-talk (walkie-talkie) app for teams. Create a
-> channel, invite your crew, hold to talk, and be heard instantly. Free for up
-> to 20 people; first channel live in under a minute.
+> Raydio does two things for crews on the job. It writes daily and weekly
+> reports from a site's WhatsApp group, with every line linked to the message
+> it came from (early access, not on Google Play yet). And it is a realtime
+> push-to-talk (walkie-talkie) app for Android, on Google Play now: create a
+> channel, invite your crew, hold to talk. The radio is free for up to 20
+> people.
 
 ## Core
 
-- [Home](https://www.raydio.live): Instant walkie-talkie for teams. Your team's radio, in your pocket.
-- [How it works](https://www.raydio.live/#how-it-works): Live in three moves. From sign-up to talking on the channel in under a minute.
-- [Features](https://www.raydio.live/#features): Everything you need, nothing you don't.
-- [Use cases](https://www.raydio.live/#use-cases): One channel, every crew.
-- [Join a channel](https://www.raydio.live/#join): Got a link? You're in. Channel links like `raydio.live/j/…` open the app and drop you straight into the channel.
+- [Home](https://www.raydio.live): Know what happened on site today.
+- [How it works](https://www.raydio.live/#how-it-works): From group chat to report in three steps.
+- [Weekly reports](https://www.raydio.live/#reports): Early access. Every week, see what never got closed.
+- [Share as PDF](https://www.raydio.live/#share): Early access. Leave lines out, add a note, send a PDF.
+- [Ask](https://www.raydio.live/#ask): Early access. Ask the chat instead of scrolling it.
+- [Radio](https://www.raydio.live/#radio): Push-to-talk for the whole crew.
+- [What happens to your chat](https://www.raydio.live/#private): What is uploaded, who reads it, how long it stays.
 - [Free plan](https://www.raydio.live/#plan): Unlimited channels and up to 20 people across your channels. Bigger team? Contact us.
+- [Join a channel](https://www.raydio.live/#join): Links like `raydio.live/j/…` open the app and take you to the channel.
 - [Get the app](https://play.google.com/store/apps/details?id=live.raydio.app): Android app on Google Play. iOS coming soon.
 
-## Features
+## WhatsApp reports (early access, not on Google Play yet)
 
-- Push-to-talk: hold the button, speak, release. Instant voice, no dialing, no ringing.
-- Radio stays on: leave the screen or lock your phone and you still hear the crew. On Android the phone wakes, plays each message from the first word, and the lock screen shows who is talking.
-- One speaker at a time: turn-taking keeps the channel clear. A turn runs up to 45 seconds.
-- Channels and members: group radios for your team, everyone on the same frequency.
+- How: in WhatsApp, open the site's group, choose Export chat, then Include media, and share the export to Raydio (or upload the .zip in the app). Each WhatsApp group is one site in Raydio.
+- There is no live connection to WhatsApp. Raydio reads only what you export and share, so a report every day needs an export every day.
+- Messages can be in Hindi, Hinglish or English. Reports are written in plain English.
+- A daily report has a summary, action items, decisions and open questions, and other sections when the chat calls for them.
+- Every line links to the messages it came from. A line is left out if its words or numbers can't be found in the chat. Reports can still be wrong, so read them before sending.
+- Photos are read and voice notes are turned into text for the newest 7 days of an upload. Videos and documents are not uploaded.
+- The weekly report is built from the daily ones: what is still open and for how many days, decisions, and issues raised on two or more days.
+- The first upload covers the whole chat: one report a day for the last 7 days, one a week for the 3 months before, one a month for anything older. The next export adds only messages Raydio doesn't have yet.
+- Only the person who uploads can open the reports in Raydio. To send one on, share it as a PDF or as text, after leaving out lines and adding a note.
+- Ask: type a question about a site in English, Hindi or Hinglish. The answer comes in plain English with the messages behind it, totals list every entry they add up, and if the chat doesn't say, Raydio says so. Only the site's owner can ask.
+- The crew does not need the app for reports. They keep using the WhatsApp group.
+- Early access: email <hello@raydio.live>.
+
+## Radio (on Google Play now)
+
+- Push-to-talk: hold the button, speak, release. No dialing, no ringing.
+- Works with the screen locked: on Android the phone wakes and plays each message from the first word, and the lock screen shows who is talking.
+- One speaker at a time. A turn runs up to 45 seconds.
 - Invite links: share a link or code. The owner chooses how long it works (1 hour, 2 hours, 24 hours or 7 days) and how many people can use it (10, 40, 100 or unlimited), and can stop it any time. People can also be added by their Raydio ID, or join by pasting the link or code in the app (Join with code).
-- Who's on, who heard: an "On radio" badge shows whose radio is on. After you talk you see who heard it, like "Heard by 5 of 5". The channel owner can tap Call everyone to ring people whose radio is off, once a minute.
-
-## How it works
-
-1. Tap an invite link. Start a channel for your crew, or open the link you were sent. Sign in with a 6-digit email code: no password, no social login.
-2. You're on the channel. You land straight in your crew's channel. No hardware, no call setup, usually under a minute.
-3. Hold to talk. Press, speak, release. Low-latency voice, one speaker at a time, so the channel stays clear.
+- Who heard: after you talk you see how many people heard it, like "Heard by 5 of 5". The channel owner can tap Call everyone to ring people whose radio is off, once a minute.
+- Sign in with a 6-digit email code: no password.
+- For building sites, event crews, warehouses, delivery teams and coaches.
 
 ## Free plan
 
@@ -35,19 +51,12 @@
 - An owner can have up to 20 different people across all the channels they own. The owner is not counted, and a person counts once however many of that owner's channels they are in.
 - Need more people, or a management dashboard? In the app, tap "Need more? Contact us" under Profile > Your team, or email <hello@raydio.live>.
 
-## Use cases
-
-- Field teams and ops: warehouses, delivery crews, on-site contractors.
-- Events and venues: stage managers, security, production.
-- Sports coaching: sidelines, dugouts, practice fields.
-- Friends and road trips: split up, stay connected.
-- Family coordination: theme parks, airports, busy weekends.
-
 ## Trust and privacy
 
 - Member-only channels: private to your group, no public feed.
 - Email code login: a 6-digit code, no password to leak, no social graph required.
 - Owners stay in control: remove someone, stop an invite link, or delete the channel, any time.
+- Chats for reports: AI providers (Sarvam AI, and Voyage AI for search) read them for Raydio, and they are not used to train AI models. The uploaded file is deleted once it is read. Messages, photos, voice notes, reports and answers stay until you delete the site.
 - [Privacy](https://www.raydio.live/privacy)
 - [Terms](https://www.raydio.live/terms)
 - [Delete account](https://www.raydio.live/delete-account)

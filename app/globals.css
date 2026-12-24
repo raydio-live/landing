@@ -1,46 +1,50 @@
 @import "tailwindcss";
-/* Declared explicitly so the hero stage's utilities are always generated,
-   whatever the dev watcher has seen. */
-@source "./components/hero-stage";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   Raydio — one hue.
-   Every colour on the page is a step of the logo's own azure (#1383F9) or a
-   blue-tinted neutral. Text on white or on the tints clears WCAG AA
-   (see the ratios beside each token); white text only ever sits on
-   --primary or darker.
+   Raydio: one blue, one line.
+   Flat fields of the logo's blue, navy and white, joined by a single 12px
+   line that runs the length of the page, like a metro strip map. No shadows
+   and no gradients: plates sit on fields. App screens and the PDF keep the
+   app's own colours (the --app-* tokens, from android/src/theme/tokens.ts).
    ────────────────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
 
   /* Grounds */
   --background: #ffffff;
-  --tint: #f4f8ff; /* alternating sections */
-  --mist: #ebf2fe; /* wells, chips, quiet surfaces */
-  --pale: #dbe8fd; /* selected rows, soft fills */
-  --line: #dde6f4; /* hairlines */
-  --line-strong: #c4d4ec;
+  --tint: #edf3ff;
+  --mist: #e3edfe; /* wells, chips, quiet surfaces */
+  --pale: #cfe0fd; /* selected rows, soft fills */
+  --line: #d3e0f5; /* hairlines */
+  --line-strong: #a9c2ea;
 
-  /* Ink — blue-black, never grey */
-  --ink: #0b1a33; /* 17.4:1 on white */
-  --heading: #0b1a33;
-  --foreground: #1b2a47; /* 14.1:1 */
-  --muted: #485673; /* 7.4:1 on white, 6.6:1 on --mist */
-  --faint: #5b6884; /* 5.6:1 on white, 5.0:1 on --mist */
+  /* Ink: blue-black, never grey */
+  --ink: #081a3a; /* 17:1 on white */
+  --heading: #081a3a;
+  --foreground: #16294b;
+  --muted: #425373; /* 7.8:1 on white, 6.6:1 on --mist */
+  --faint: #55668a; /* 5.8:1 on white */
 
   /* Blue ramp, anchored on the logo */
-  --azure: #1383f9; /* logo stop; marks, glows, icons (3.7:1, non-text) */
-  --primary: #0862e0; /* buttons, links, white text 5.5:1 */
-  --primary-hover: #0753c4; /* 6.9:1 */
-  --deep: #0b3a8f; /* 10.4:1 */
-  --navy: #0a1f4d; /* on-air fills, 16:1 */
+  --azure: #1383f9; /* logo stop; marks only (3.7:1) */
+  --primary: #0862e0; /* fields, the line, buttons, links; white text 5.5:1 */
+  --primary-hover: #0751bd;
+  --deep: #0b3a8f;
+  --navy: #0a1f4d;
   --night: #061230;
-  --sky: #8cc4ff; /* accents on navy, 8.7:1 */
-  --brand-tint: #e6f0ff;
-  --brand-soft: #b9d6fe;
+  --sky: #a9d0ff; /* secondary text on --primary is white; this is for navy */
+  --brand-tint: #e3edfe;
+  --brand-soft: #a9c8fb;
 
-
-  --shadow-color: 11 26 51;
+  /* The app's Daylight palette */
+  --app-ink: #0b0f17;
+  --app-muted: #3d4451;
+  --app-surface: #f2f3f5;
+  --app-border: #d5d9e0;
+  --app-accent: #1e4fa3;
+  --app-live: #08662f;
+  --app-talk: #ae1f17;
+  --app-busy: #ffb000;
 }
 
 @theme inline {
@@ -66,66 +70,54 @@
   --color-brand-tint: var(--brand-tint);
   --color-brand-soft: var(--brand-soft);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --color-app-ink: var(--app-ink);
+  --color-app-muted: var(--app-muted);
+  --color-app-surface: var(--app-surface);
+  --color-app-border: var(--app-border);
+  --color-app-accent: var(--app-accent);
+  --color-app-live: var(--app-live);
+  --color-app-talk: var(--app-talk);
+  --color-app-busy: var(--app-busy);
+
+  --font-sans: var(--font-anek), var(--font-anek-hindi), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anek), var(--font-anek-hindi), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-app: var(--font-inter), var(--font-anek-hindi), ui-sans-serif, system-ui, sans-serif;
+  --font-app-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
 
-  /* Type scale: one step per role, each with its own leading and tracking. */
-  --text-display: 3.875rem; /* 62 */
-  --text-display--line-height: 1.06;
-  --text-display--letter-spacing: -0.04em;
-  --text-display-sm: clamp(2.125rem, 10.3vw, 2.5rem); /* 37 at 360, 40 from 390 */
-  --text-display-sm--line-height: 1.08;
-  --text-display-sm--letter-spacing: -0.035em;
-  --text-title: 3.25rem; /* 52 */
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.035em;
-  --text-title-sm: clamp(2rem, 9.2vw, 2.25rem); /* 33 at 360, 36 from 392 */
-  --text-title-sm--line-height: 1.12;
-  --text-title-sm--letter-spacing: -0.03em;
-  --text-h3: 1.25rem; /* 20 */
-  --text-h3--line-height: 1.4;
-  --text-h3--letter-spacing: -0.015em;
-  --text-lead: 1.1875rem; /* 19 */
-  --text-lead--line-height: 1.6;
-  --text-body: 1rem; /* 16 */
-  --text-body--line-height: 1.65;
-  --text-small: 0.875rem; /* 14 */
-  --text-small--line-height: 1.5;
-  --text-caption: 0.8125rem; /* 13 */
-  --text-caption--line-height: 1.45;
+  /* Type scale: one step per role. */
+  --text-display: clamp(2.875rem, 5.7vw, 5.25rem); /* the hero line fits one row from lg */
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2.25rem, 4.3vw, 3.75rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.025em;
+  --text-title-sm: clamp(2rem, 4vw, 2.5rem); /* invite page */
+  --text-title-sm--line-height: 1.05;
+  --text-title-sm--letter-spacing: -0.02em;
+  --text-h3: 1.625rem;
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.45;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.5;
+  --text-small: 1rem;
+  --text-small--line-height: 1.45;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.4;
 
-  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 4px 12px -4px rgb(var(--shadow-color) / 0.06);
-  --shadow-raised: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 12px 32px -12px rgb(var(--shadow-color) / 0.16);
-  --shadow-float: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 24px 56px -16px rgb(var(--shadow-color) / 0.28);
+  --radius-plate: 0.875rem;
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-wiggle: wiggle 0.7s ease-in-out infinite;
-  --animate-caret: caret 1s steps(1) infinite;
-  --animate-arc: arc 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes wiggle {
-    0%, 100% { transform: scaleY(0.45); }
-    50% { transform: scaleY(1); }
-  }
-  @keyframes caret {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-  @keyframes arc {
-    0% { transform: scale(0.4); opacity: 0.9; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
+  --ease-line: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Layout primitives ──
-   One container and one section rhythm for every block on the page, so every
-   left edge lines up with the logo and every right edge with the header CTA. */
+/* ── Layout ── */
 @utility container-page {
   width: 100%;
-  max-width: 76rem; /* 1216 incl. gutters → 1136 of content at desktop */
+  max-width: 82rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
 
   @media (width >= 48rem) {
     padding-inline: 2.5rem;
@@ -133,10 +125,10 @@
 }
 
 @utility section-y {
-  padding-block: 6rem;
+  padding-block: 5rem;
 
   @media (width >= 64rem) {
-    padding-block: 8.5rem;
+    padding-block: 8rem;
   }
 }
 
@@ -147,169 +139,208 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-section[id] {
-  scroll-margin-top: 5.5rem;
+section[id],
+[data-anchor] {
+  scroll-margin-top: 4.5rem;
 }
 
 ::selection {
-  background: var(--primary);
+  background: var(--navy);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 3px solid var(--focus, var(--primary));
   outline-offset: 3px;
-  border-radius: 8px;
 }
 
+/* ── Fields ──
+   A field sets its ground, and the colours the line and focus ring take on it. */
 @layer components {
-  /* ── Buttons ──
-     Primary: a vibrant two-stop blue with a 1px inner highlight. Both stops
-     keep white text above 4.7:1. Secondary: white with a blue hairline. */
+  .field-white {
+    --rail: var(--primary);
+    --hole: #ffffff;
+    background: #ffffff;
+  }
+  .field-tint {
+    --rail: var(--primary);
+    --hole: var(--tint);
+    background: var(--tint);
+  }
+  .field-white h2,
+  .field-tint h2 {
+    color: var(--heading);
+  }
+  .field-blue {
+    --rail: #ffffff;
+    --hole: var(--primary);
+    --focus: #ffffff;
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .field-navy {
+    --rail: #ffffff;
+    --hole: var(--navy);
+    --focus: #ffffff;
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  /* ── The line ──
+     From lg up it runs down the container's left edge through every section,
+     and content sits to its right. Below lg there is no room beside the text,
+     so each section gets a stub from its top edge to a stop above the title. */
+  .rail {
+    position: relative;
+  }
+  .rail::before {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    width: 12px;
+    height: 2.5rem;
+    background: var(--rail);
+  }
+  @media (width >= 64rem) {
+    .rail {
+      padding-left: 6rem;
+    }
+    .rail::before {
+      height: 100%;
+    }
+  }
+
+  .stop {
+    position: absolute;
+    left: 0;
+    top: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 7px solid var(--rail);
+    background: var(--hole);
+  }
+  @media (width >= 64rem) {
+    .stop {
+      top: auto; /* level with the title it sits in */
+      margin-top: 0.7rem;
+    }
+  }
+
+  /* ── Buttons ── flat plates, like the arrows on a platform sign. */
   .btn-primary,
   .btn-secondary,
-  .btn-ghost {
+  .btn-light,
+  .btn-navy {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    height: 3rem;
-    padding-inline: 1.5rem;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    min-height: 3.25rem;
+    padding: 0.1875rem 1.5rem 0;
+    border-radius: 10px;
+    font-size: 1.125rem;
+    font-weight: 650;
     line-height: 1;
     white-space: nowrap;
     transition:
-      background-color 0.2s var(--ease-out-soft),
-      box-shadow 0.2s var(--ease-out-soft),
-      transform 0.15s var(--ease-out-soft);
+      background-color 0.18s var(--ease-line),
+      color 0.18s var(--ease-line),
+      transform 0.15s var(--ease-line);
+  }
+  .btn-primary > svg,
+  .btn-secondary > svg,
+  .btn-light > svg,
+  .btn-navy > svg {
+    margin-top: -0.1875rem; /* Anek sits high in its box; the icon doesn't */
   }
 
   .btn-primary {
     color: #ffffff;
-    background: linear-gradient(180deg, #0a6cf0 0%, #0757d0 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06),
-      0 1px 2px rgb(7 83 196 / 0.3),
-      0 8px 20px -8px rgb(8 98 224 / 0.55);
+    background: var(--primary);
   }
-
   .btn-primary:hover {
-    background: linear-gradient(180deg, #0862e0 0%, #064bb4 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06),
-      0 1px 2px rgb(7 83 196 / 0.3),
-      0 12px 28px -10px rgb(8 98 224 / 0.6);
+    background: var(--navy);
   }
 
-  /* .btn-ghost is kept as an alias: the invite page (/j/…) uses it */
-  .btn-secondary,
-  .btn-ghost {
+  .btn-secondary {
+    color: var(--ink);
+    background: var(--mist);
+  }
+  .btn-secondary:hover {
+    background: var(--pale);
+  }
+
+  .btn-light {
     color: var(--ink);
     background: #ffffff;
-    box-shadow:
-      inset 0 0 0 1px var(--line-strong),
-      0 1px 2px rgb(var(--shadow-color) / 0.05);
+  }
+  .btn-light:hover {
+    background: var(--pale);
   }
 
-  .btn-secondary:hover,
-  .btn-ghost:hover {
-    background: var(--tint);
-    box-shadow:
-      inset 0 0 0 1px #a9c2e8,
-      0 1px 2px rgb(var(--shadow-color) / 0.05);
+  .btn-navy {
+    color: #ffffff;
+    background: var(--navy);
+  }
+  .btn-navy:hover {
+    background: var(--night);
   }
 
   .btn-primary:active,
   .btn-secondary:active,
-  .btn-ghost:active {
+  .btn-light:active,
+  .btn-navy:active {
     transform: scale(0.98);
   }
 
   .btn-sm {
-    height: 2.5rem;
+    min-height: 2.75rem;
     padding-inline: 1.125rem;
-    font-size: 0.875rem;
+    font-size: 1.0625rem;
   }
 
-  /* On the blue CTA band */
-  .btn-light {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    height: 3rem;
-    padding-inline: 1.5rem;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--deep);
-    background: #ffffff;
-    box-shadow: 0 1px 2px rgb(6 18 48 / 0.2), 0 10px 24px -10px rgb(6 18 48 / 0.45);
-    transition: background-color 0.2s var(--ease-out-soft), transform 0.15s var(--ease-out-soft);
-  }
-
-  .btn-light:hover {
-    background: #eef5ff;
-  }
-
-  .btn-light:active {
-    transform: scale(0.98);
-  }
-
-  .btn-light .btn-chip {
-    background: var(--brand-tint);
+  /* Text link with a proper underline */
+  .link {
     color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
   }
-
-  /* Sits 10px from the button's top, bottom and end: a 28px circle in a
-     48px pill, so the curves stay concentric. */
-  .btn-chip {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-left: 0.125rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.18);
+  .link:hover {
+    color: var(--navy);
+  }
+  .field-blue .link,
+  .field-navy .link {
+    color: #ffffff;
   }
 }
 
-/* Outside the layer on purpose: it has to beat the bars' own utility fill. */
-.btn-light .btn-chip .rd-meter {
-  background: var(--primary);
-}
-
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .btn-primary,
-  .btn-secondary,
-  .btn-ghost,
-  .btn-light {
-    transition: none;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

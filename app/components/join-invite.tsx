@@ -53,27 +53,15 @@ function usePlatform(): Platform {
   return useSyncExternalStore(noSubscribe, readPlatform, () => "other");
 }
 
-/** Same frame as the page's feature tiles: a white card on an 8px rim. */
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[34rem] rounded-[1.75rem] bg-white p-2 shadow-raised">
-      <div className="px-5 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-9">{children}</div>
-    </div>
-  );
-}
-
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="inline-flex h-8 items-center gap-2 rounded-full bg-brand-tint px-3.5 text-caption font-medium text-deep">
-      <Ion name="radio-outline" size={15} className="text-primary" />
-      {children}
-    </p>
+    <div className="mx-auto w-full max-w-[34rem] rounded-plate bg-white px-5 py-8 sm:px-10 sm:py-10">{children}</div>
   );
 }
 
 function IphoneNote() {
   return (
-    <p className="mt-6 flex gap-3 rounded-2xl bg-mist px-4 py-3.5 text-small text-muted">
+    <p className="mt-6 flex gap-3 rounded-plate bg-mist px-4 py-3.5 text-small text-muted">
       <Ion name="mic-outline" size={18} className="mt-0.5 shrink-0 text-primary" />
       <span>
         <span className="font-semibold text-heading">On iPhone?</span> The
@@ -133,8 +121,7 @@ export function JoinInvite({ token }: JoinInviteProps) {
   if (!valid) {
     return (
       <Card>
-        <Badge>Invite link</Badge>
-        <h1 className="mt-6 text-balance text-title-sm font-semibold text-heading">
+        <h1 className="text-balance text-title-sm font-bold text-heading">
           This join link doesn&rsquo;t look right
         </h1>
         <p className="mt-4 text-pretty text-body text-muted">
@@ -161,8 +148,7 @@ export function JoinInvite({ token }: JoinInviteProps) {
 
   return (
     <Card>
-      <Badge>Channel invite</Badge>
-      <h1 className="mt-6 text-balance text-title-sm font-semibold text-heading">
+      <h1 className="text-balance text-title-sm font-bold text-heading">
         You&rsquo;re invited to a Raydio channel
       </h1>
       <p className="mt-4 text-pretty text-body text-muted">
@@ -171,10 +157,10 @@ export function JoinInvite({ token }: JoinInviteProps) {
           : "Open the app to join instantly. Don’t have Raydio yet? Install it from Google Play, then come back to this link."}
       </p>
 
-      <div className="mt-7 rounded-[1.25rem] bg-[linear-gradient(180deg,#eef4ff,#f6f9ff)] p-4 sm:p-5">
+      <div className="mt-7 rounded-plate bg-tint p-4 sm:p-5">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-caption font-medium text-faint">Invite code</p>
+            <p className="text-caption font-medium text-muted">Invite code</p>
             <p className="mt-1 truncate font-mono text-body font-medium text-heading">{token}</p>
           </div>
           <CopyButton
@@ -214,19 +200,14 @@ export function JoinInvite({ token }: JoinInviteProps) {
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-1 inline-flex min-h-11 items-center gap-1 text-small font-semibold text-primary"
+            className="link mt-1 inline-flex min-h-11 items-center text-small"
           >
             Open Play Store listing
-            <Ion
-              name="arrow-forward"
-              size={15}
-              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-            />
           </a>
         </div>
       )}
 
-      <p className="mt-8 break-all text-caption text-faint">{webUrl}</p>
+      <p className="mt-8 break-all text-caption text-muted">{webUrl}</p>
     </Card>
   );
 }

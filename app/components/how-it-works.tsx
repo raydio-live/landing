@@ -1,204 +1,169 @@
-"use client";
+import type { ReactNode } from "react";
+import { chat, reportLines } from "../lib/demo";
+import { REPORTS_LIVE } from "../lib/plan";
+import { EarlyAccess, FieldTitle } from "./ui/field";
+import { Ion, type IonName } from "./ui/ionicons";
 
-import { motion, useInView } from "motion/react";
-import { useRef, type ReactNode } from "react";
-import { STAGGER } from "../lib/motion";
-import { Highlight } from "./ui/highlight";
-import { Ion } from "./ui/ionicons";
-import { LiveBars } from "./ui/live-bars";
-import { Reveal } from "./ui/reveal";
-import { Section, SectionHeading } from "./ui/section";
-import { TextRoll } from "./ui/text-roll";
-import { useTicker } from "./ui/use-ticker";
-import { useTyping } from "./ui/use-typing";
-
-const LINK = "raydio.live/j/ops-crew";
-const LINK_PREFIX = "raydio.live/j/".length;
-
-/** Step 1: the invite link types itself, then "Join" is pressed. */
-function InviteVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { typed, done } = useTyping(LINK, ref);
-
+/** App-screen fragments share one plate: the app's own border, face and ink. */
+function Plate({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div ref={ref} className="w-full max-w-[17rem] space-y-3">
-      <div className="rounded-2xl bg-white p-4 shadow-card ring-1 ring-line">
-        <p className="text-caption font-medium text-faint">Invite link</p>
-        <p className="mt-1.5 font-mono text-[0.8125rem] text-heading">
-          {typed.slice(0, LINK_PREFIX)}
-          <span className="text-primary">{typed.slice(LINK_PREFIX)}</span>
-          <span
-            className={`ml-px inline-block h-[1.15em] w-[2px] translate-y-[0.2em] bg-primary ${
-              done ? "animate-caret [animation-iteration-count:5]" : ""
-            }`}
-          />
-        </p>
-      </div>
-      <div className="flex justify-end">
-        <motion.span
-          animate={{ scale: done ? [1, 0.93, 1] : 1 }}
-          transition={{ duration: 0.3, delay: 0.5 }}
-          className={`rounded-full px-4 py-2 text-caption font-semibold transition-colors duration-300 ${
-            done ? "bg-primary text-white" : "bg-pale text-deep"
-          }`}
-        >
-          Join channel
-        </motion.span>
-      </div>
+    <div
+      aria-hidden="true"
+      className={`w-full max-w-[24rem] rounded-plate bg-white font-app text-app-ink ring-[1.5px] ring-app-border ${className}`}
+    >
+      {children}
     </div>
   );
 }
 
-/** Step 2: a "Joined Ops Crew" toast springs in over the quiet channel. */
-function JoinedVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-
+function ExportMenu() {
+  const row = "flex min-h-12 items-center justify-between px-4 text-[0.9375rem]";
   return (
-    <div ref={ref} className="relative w-full max-w-[17rem]">
-      <div className="rounded-2xl bg-white p-4 shadow-card ring-1 ring-line">
-        <div className="flex items-center justify-between">
-          <p className="text-small font-semibold text-heading">Ops Crew</p>
-          <span className="flex items-center gap-1.5 text-caption font-semibold text-primary">
-            <span className="size-1.5 rounded-full bg-azure" />
-            Radio on
-          </span>
-        </div>
-        <div className="mt-3.5 space-y-2.5">
-          {[72, 54, 64].map((w) => (
-            <div key={w} className="flex items-center gap-2.5">
-              <span className="size-5 rounded-full bg-mist" />
-              <span className="h-2 rounded-full bg-mist" style={{ width: `${w}%` }} />
-            </div>
-          ))}
-        </div>
-      </div>
-      <motion.div
-        data-reveal=""
-        initial={{ y: 18, opacity: 0, scale: 0.94 }}
-        animate={inView ? { y: 0, opacity: 1, scale: 1 } : undefined}
-        transition={{ type: "spring", bounce: 0.3, duration: 0.6, delay: 0.2 }}
-        className="absolute -bottom-4 left-3 right-3 flex items-center gap-3 rounded-2xl bg-navy p-3 pr-3.5 text-white shadow-float"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-primary">
-          <Ion name="checkmark" size={16} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-caption font-semibold">Joined Ops Crew</p>
-          <p className="text-[0.75rem] text-sky">4 teammates listening</p>
-        </div>
-        <div className="flex -space-x-1.5">
-          {["M", "A", "J"].map((initial, i) => (
-            <motion.span
-              key={initial}
-              data-reveal=""
-              initial={{ scale: 0 }}
-              animate={inView ? { scale: 1 } : undefined}
-              transition={{ type: "spring", bounce: 0.4, duration: 0.4, delay: 0.6 + i * 0.07 }}
-              className="grid size-6 place-items-center rounded-full bg-deep text-[0.625rem] font-semibold ring-2 ring-navy"
-            >
-              {initial}
-            </motion.span>
-          ))}
-        </div>
-      </motion.div>
-    </div>
+    <Plate>
+      <p className={`${row} text-app-muted`}>Export chat</p>
+      <p className={`${row} border-t border-app-border`}>Without media</p>
+      <p className={`${row} rounded-b-plate bg-mist font-semibold text-app-accent`}>
+        Include media
+        <Ion name="checkmark" size={20} />
+      </p>
+    </Plate>
   );
 }
 
-const speakers = ["Marcus", "Alex", "Jordan"];
-
-/** Step 3: bars move while the speaker label rolls from one teammate to the next. */
-function TalkVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const tick = useTicker(ref, 2200);
-  const speaker = speakers[tick % speakers.length];
-
+function Uploaded() {
   return (
-    <div ref={ref} className="w-full max-w-[17rem] rounded-2xl bg-white p-4 shadow-card ring-1 ring-line">
+    <Plate className="p-4">
       <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-small font-bold text-white">
-          <TextRoll text={speaker[0]} />
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-app-accent">
+          <Ion name="document-attach-outline" size={22} />
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-small font-semibold text-heading">
-            <TextRoll text={`${speaker} is talking`} />
-          </p>
-          <p className="text-[0.75rem] text-faint">Wait for them to finish</p>
+        <div className="min-w-0">
+          <p className="truncate text-[0.9375rem] font-semibold">WhatsApp Chat with Tower B.zip</p>
+          <p className="text-[0.875rem] text-app-muted">64 new messages</p>
         </div>
-        <LiveBars active className="bg-azure" />
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[0.75rem] text-faint">
-        <span>One speaker at a time</span>
-        <span className="flex items-center gap-1.5 font-medium text-primary">
-          <span className="size-1.5 rounded-full bg-azure" />
-          Radio on
-        </span>
+      <ul className="mt-3 flex flex-wrap gap-2 text-[0.875rem] font-medium">
+        {(
+          [
+            ["camera", "9 photos"],
+            ["mic", "3 voice notes"],
+          ] as [IonName, string][]
+        ).map(([icon, label]) => (
+          <li key={label} className="flex items-center gap-1.5 rounded-full bg-app-surface px-3 py-1.5">
+            <Ion name={icon} size={15} className="text-app-accent" />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </Plate>
+  );
+}
+
+function ReadyPush() {
+  return (
+    <Plate className="flex gap-3 p-4">
+      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-app-accent text-white">
+        <Ion name="document-text-outline" size={20} />
+      </span>
+      <div className="min-w-0">
+        <p className="text-[0.8125rem] text-app-muted">Raydio, now</p>
+        <p className="text-[0.9375rem] font-semibold">Tower B</p>
+        <p className="text-[0.9375rem]">Daily report for Wed 16 Dec is ready.</p>
       </div>
+    </Plate>
+  );
+}
+
+/** One message and the report line it became, set like a bilingual sign. */
+function Translated() {
+  const line = reportLines.find((l) => l.id === "l-benders")!;
+  const message = chat.find((m) => m.id === line.source)!;
+  return (
+    <div className="max-w-[24rem] rounded-plate bg-navy px-5 pb-4 pt-5 text-white">
+      <p lang="hi" className="text-balance text-[1.75rem] font-bold leading-[1.25]">
+        {message.text}
+      </p>
+      <p className="mt-2 text-balance border-t-2 border-white/25 pt-3 text-h3 font-bold">
+        {line.text}, {line.due}
+      </p>
     </div>
   );
 }
 
-const steps: {
-  title: string;
-  description: string;
-  visual: ReactNode;
-}[] = [
+const steps: { title: string; body: string; art: ReactNode }[] = [
   {
-    title: "Tap an invite link",
-    description:
-      "Start a channel for your crew, or open the link you were sent. Sign in with an email code: no password, no social login.",
-    visual: <InviteVisual />,
+    title: "Export the group chat",
+    body: "In WhatsApp, open the site’s group and choose Export chat, then Include media. Raydio doesn’t connect to WhatsApp, so nothing is read until you do this.",
+    art: <ExportMenu />,
   },
   {
-    title: "You’re on the channel",
-    description:
-      "You land straight in your crew’s channel. No hardware, no call setup, usually under a minute.",
-    visual: <JoinedVisual />,
+    title: "Share it to Raydio",
+    body: "Pick Raydio in the share list, or upload the .zip in the app. Raydio reads the messages, plus photos and voice notes from the newest 7 days.",
+    art: <Uploaded />,
   },
   {
-    title: "Hold to talk",
-    description:
-      "Press, speak, release. Low-latency voice, one speaker at a time, so the channel stays clear.",
-    visual: <TalkVisual />,
+    title: "Open the report",
+    body: "You get a notification when it’s ready. Do the same tomorrow: Raydio reads only the messages it doesn’t have yet.",
+    art: <ReadyPush />,
   },
 ];
 
 export function HowItWorks() {
   return (
-    <Section>
-      <SectionHeading
-        title={
-          <>
-            Live in <Highlight>three moves</Highlight>.
-          </>
-        }
-        description="From sign-up to talking on the channel in under a minute. No hardware, no call setup."
-      />
+    <section id="how-it-works" className="field-white">
+      <div className="container-page">
+        {/* From lg up the line leaves the report on the right and swings over
+            to the left edge, where it stays for the rest of the page. */}
+        <div aria-hidden="true" className="relative hidden h-[7.25rem] lg:block">
+          <span className="absolute left-1/2 right-[calc(24rem-12px)] top-0 h-16 rounded-br-[3rem] border-b-[12px] border-r-[12px] border-primary max-xl:right-[calc(20rem-12px)]" />
+          <span className="absolute bottom-0 left-2 right-1/2 top-[calc(4rem-12px)] rounded-tl-[3rem] border-l-[12px] border-t-[12px] border-primary" />
+        </div>
 
-      <ol className="mt-16 grid grid-cols-1 gap-6 md:mt-20 lg:grid-cols-3">
-        {steps.map((step, i) => (
-          <li key={step.title}>
-            <Reveal variant="blur" delay={i * STAGGER} className="h-full">
-              <article className="flex h-full flex-col rounded-[1.75rem] bg-tint p-2">
-                <div
-                  className="grid h-64 place-items-center rounded-[1.25rem] bg-[linear-gradient(180deg,#eaf2ff,#f4f8ff)] px-6 pb-8 pt-6"
-                  aria-hidden="true"
+        <div className="rail pb-20 lg:pb-28">
+          <div className="pt-12 max-lg:relative max-lg:pl-11 lg:pt-6">
+            <span aria-hidden="true" className="absolute left-2 top-0 h-full w-3 bg-primary lg:hidden" />
+            <div className="grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end">
+              <div>
+                <FieldTitle
+                  tag={!REPORTS_LIVE && <EarlyAccess />}
+                  className="max-lg:[&_.stop]:top-[3.2rem] lg:[&_.stop]:mt-3"
                 >
-                  {step.visual}
+                  From group chat to report in three steps
+                </FieldTitle>
+                <p className="mt-5 max-w-[34rem] text-pretty text-lead text-muted">
+                  Messages can be in Hindi, Hinglish or English. The report
+                  comes out in short, plain English.
+                </p>
+              </div>
+              <Translated />
+            </div>
+          </div>
+
+          <ol className="relative max-lg:pl-11">
+            {steps.map((step) => (
+              <li
+                key={step.title}
+                className="group relative grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-6 pt-14 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start lg:grid-cols-[minmax(0,1fr)_24rem] lg:pt-16"
+              >
+                {/* Below lg each step draws its own stretch; the last one runs on into the next section's stop. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-9 top-0 h-full w-3 bg-primary group-last:h-[calc(100%+5rem)] lg:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-11 size-7 rounded-full border-[7px] border-primary bg-white top-[3.6rem] lg:-left-24 lg:top-[4.1rem]"
+                />
+                <div>
+                  <h3 className="text-h3 font-bold text-heading">{step.title}</h3>
+                  <p className="mt-2 max-w-[34rem] text-pretty text-body text-muted">{step.body}</p>
                 </div>
-                <div className="px-6 pb-7 pt-7">
-                  <p className="text-small font-semibold tabular-nums text-primary">
-                    Step {i + 1}
-                  </p>
-                  <h3 className="mt-2 text-h3 font-semibold text-heading">{step.title}</h3>
-                  <p className="mt-3 text-body text-muted">{step.description}</p>
-                </div>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-    </Section>
+                {step.art}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -51,9 +51,9 @@ export function CopyButton({
         layout
         onClick={copy}
         transition={{ duration: 0.15, ease: "easeOut" }}
-        style={{ borderRadius: 999 }}
+        style={{ borderRadius: 10 }}
         className={`inline-flex ${size === "lg" ? "min-h-11" : "min-h-10"} shrink-0 items-center justify-center overflow-hidden px-4 text-caption font-semibold text-white transition-colors ${
-          copied ? "bg-deep" : "bg-primary hover:bg-primary-hover"
+          copied ? "bg-navy" : "bg-primary hover:bg-navy"
         } active:scale-98 ${className}`.trim()}
       >
         <motion.span layout="position" className="flex items-center gap-1.5 whitespace-nowrap">

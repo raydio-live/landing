@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Footer } from "./footer";
-import { RaydioWordmark } from "./logo";
-import { PageFrame } from "./ui/page-frame";
+import { PageHeader } from "./page-header";
 
 type LegalDocProps = {
   title: string;
@@ -12,41 +11,23 @@ type LegalDocProps = {
 
 export function LegalDoc({ title, lastUpdated, children }: LegalDocProps) {
   return (
-    <PageFrame>
-      <header className="sticky top-0 z-50 border-b border-line bg-background/85 backdrop-blur-xl">
-        <div className="flex h-16 items-center justify-between px-6 sm:px-10">
-          <Link href="/" className="flex items-center" aria-label="Raydio home">
-            <RaydioWordmark />
-          </Link>
-          <Link
-            href="/"
-            className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-mist hover:text-foreground"
-          >
-            Back to home
-          </Link>
-        </div>
-      </header>
+    <div className="bg-white">
+      <PageHeader>
+        <Link href="/" className="link inline-flex min-h-11 items-center text-small">
+          Back to home
+        </Link>
+      </PageHeader>
 
-      <main className="border-b border-line bg-white">
-        <div className="mx-auto max-w-3xl px-6 py-14 sm:px-10 sm:py-20">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-faint">
-            <span className="text-brand">Docs</span>
-            <span aria-hidden="true"> / </span>
-            Legal
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-balance sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-faint">
-            Last updated · {lastUpdated}
-          </p>
-
-          <div className="legal-prose mt-12 border-t border-line pt-10">{children}</div>
+      <main className="container-page pb-20 pt-10 sm:pt-16">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-balance text-title font-bold text-heading">{title}</h1>
+          <p className="mt-4 text-body text-muted">Last updated {lastUpdated}</p>
+          <div className="legal-prose mt-10 border-t-2 border-mist pt-10">{children}</div>
         </div>
       </main>
 
-      <Footer />
-    </PageFrame>
+      <Footer className="border-t-2 border-mist" />
+    </div>
   );
 }
 
@@ -60,11 +41,11 @@ export function LegalSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="mt-10 border-t border-line pt-8 first:mt-0 first:border-t-0 first:pt-0">
-      <h2 className="text-[1.45rem] font-semibold tracking-tight text-foreground">
+    <section id={id} className="mt-10 border-t-2 border-mist pt-8 first:mt-0 first:border-t-0 first:pt-0">
+      <h2 className="text-h3 font-bold text-heading">
         {title}
       </h2>
-      <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-muted">
+      <div className="mt-4 space-y-3 text-body text-muted">
         {children}
       </div>
     </section>
