@@ -14,16 +14,22 @@ export const TALK_TURN_SECONDS = 45;
 export const SITE_URL = "https://www.raydio.live";
 
 /**
- * WhatsApp reports (daily and weekly reports from a site's WhatsApp export)
- * are not built yet. Every mention on the page carries this label; change it
- * here at launch, and drop the early-access mailto for a store link.
+ * Are WhatsApp reports, Ask and PDF sharing in the app on Google Play, with
+ * the server switched on (SITE_MEMORY=on for Ask)? While false, the page says
+ * they are in early access and offers the email link. Turn it true on release
+ * day, and update public/llms.txt with it.
  */
-export const REPORTS_STATUS = "Early access";
+export const REPORTS_LIVE: boolean = false;
+
+/** What the store button gives you today: only the radio, until reports ship. */
+export const APP_LABEL = REPORTS_LIVE ? "Get the app" : "Get the radio app";
 
 export const REPORTS_EARLY_ACCESS_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-  "WhatsApp reports early access",
+  "Early access to site reports",
 )}`;
 
-export const SITE_TITLE = "Raydio — Team communication for crews";
+export const SITE_TITLE = "Raydio: daily site reports from your WhatsApp group";
 
-export const SITE_DESCRIPTION = `Raydio is team communication for crews on the job. Hold to talk on a private channel and be heard instantly, free for up to ${FREE_PEOPLE_LIMIT} people. Daily and weekly reports from your site's WhatsApp group are in early access.`;
+export const SITE_DESCRIPTION = `Raydio reads your site's WhatsApp group and writes a daily report, with every line linked to the message it came from. Plus a push-to-talk radio for the crew, free for up to ${FREE_PEOPLE_LIMIT} people.${
+  REPORTS_LIVE ? "" : " Reports are in early access."
+}`;

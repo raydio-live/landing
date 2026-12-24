@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T18:47:04Z",
+  "title": "Design System: Raydio",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.033 261)",
+          "oklch(26% 0.047 261)",
+          "oklch(38% 0.060 261)",
+          "oklch(50% 0.067 261)",
+          "oklch(61% 0.067 261)",
+          "oklch(73% 0.053 261)",
+          "oklch(85% 0.030 261)",
+          "oklch(95% 0.013 261)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#edf3ff",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#e3edfe",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "pale": {
+        "role": "neutral",
+        "displayName": "Pale",
+        "canonical": "#cfe0fd",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d3e0f5",
+        "tonalRamp": [
+          "oklch(15% 0.016 260)",
+          "oklch(26% 0.022 260)",
+          "oklch(38% 0.029 260)",
+          "oklch(50% 0.032 260)",
+          "oklch(61% 0.032 260)",
+          "oklch(73% 0.026 260)",
+          "oklch(85% 0.014 260)",
+          "oklch(95% 0.006 260)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong line",
+        "canonical": "#a9c2ea",
+        "tonalRamp": [
+          "oklch(15% 0.032 260)",
+          "oklch(26% 0.044 260)",
+          "oklch(38% 0.057 260)",
+          "oklch(50% 0.063 260)",
+          "oklch(61% 0.063 260)",
+          "oklch(73% 0.050 260)",
+          "oklch(85% 0.028 260)",
+          "oklch(95% 0.013 260)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#081a3a",
+        "tonalRamp": [
+          "oklch(15% 0.033 261)",
+          "oklch(26% 0.047 261)",
+          "oklch(38% 0.060 261)",
+          "oklch(50% 0.067 261)",
+          "oklch(61% 0.067 261)",
+          "oklch(73% 0.053 261)",
+          "oklch(85% 0.030 261)",
+          "oklch(95% 0.013 261)"
+        ]
+      },
+      "heading": {
+        "role": "neutral",
+        "displayName": "Heading",
+        "canonical": "#081a3a",
+        "tonalRamp": [
+          "oklch(15% 0.033 261)",
+          "oklch(26% 0.047 261)",
+          "oklch(38% 0.060 261)",
+          "oklch(50% 0.067 261)",
+          "oklch(61% 0.067 261)",
+          "oklch(73% 0.053 261)",
+          "oklch(85% 0.030 261)",
+          "oklch(95% 0.013 261)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "canonical": "#16294b",
+        "tonalRamp": [
+          "oklch(15% 0.034 261)",
+          "oklch(26% 0.047 261)",
+          "oklch(38% 0.061 261)",
+          "oklch(50% 0.067 261)",
+          "oklch(61% 0.067 261)",
+          "oklch(73% 0.054 261)",
+          "oklch(85% 0.030 261)",
+          "oklch(95% 0.013 261)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#425373",
+        "tonalRamp": [
+          "oklch(15% 0.029 263)",
+          "oklch(26% 0.040 263)",
+          "oklch(38% 0.051 263)",
+          "oklch(50% 0.057 263)",
+          "oklch(61% 0.057 263)",
+          "oklch(73% 0.046 263)",
+          "oklch(85% 0.026 263)",
+          "oklch(95% 0.011 263)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#55668a",
+        "tonalRamp": [
+          "oklch(15% 0.031 265)",
+          "oklch(26% 0.043 265)",
+          "oklch(38% 0.055 265)",
+          "oklch(50% 0.061 265)",
+          "oklch(61% 0.061 265)",
+          "oklch(73% 0.049 265)",
+          "oklch(85% 0.028 265)",
+          "oklch(95% 0.012 265)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary blue",
+        "canonical": "#0862e0",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary hover",
+        "canonical": "#0751bd",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Deep",
+        "canonical": "#0b3a8f",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Navy",
+        "canonical": "#0a1f4d",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "night": {
+        "role": "primary",
+        "displayName": "Night",
+        "canonical": "#061230",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "sky": {
+        "role": "primary",
+        "displayName": "Sky",
+        "canonical": "#a9d0ff",
+        "tonalRamp": [
+          "#061230",
+          "#0a1f4d",
+          "#0b3a8f",
+          "#0751bd",
+          "#0862e0",
+          "#a9d0ff",
+          "#cfe0fd",
+          "#edf3ff"
+        ]
+      },
+      "app-ink": {
+        "role": "tertiary",
+        "displayName": "App ink",
+        "canonical": "#0b0f17",
+        "tonalRamp": [
+          "oklch(15% 0.009 264)",
+          "oklch(26% 0.013 264)",
+          "oklch(38% 0.016 264)",
+          "oklch(50% 0.018 264)",
+          "oklch(61% 0.018 264)",
+          "oklch(73% 0.014 264)",
+          "oklch(85% 0.008 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "app-muted": {
+        "role": "tertiary",
+        "displayName": "App muted",
+        "canonical": "#3d4451",
+        "tonalRamp": [
+          "oklch(15% 0.012 263)",
+          "oklch(26% 0.017 263)",
+          "oklch(38% 0.022 263)",
+          "oklch(50% 0.024 263)",
+          "oklch(61% 0.024 263)",
+          "oklch(73% 0.019 263)",
+          "oklch(85% 0.011 263)",
+          "oklch(95% 0.005 263)"
+        ]
+      },
+      "app-surface": {
+        "role": "tertiary",
+        "displayName": "App surface",
+        "canonical": "#f2f3f5",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(38% 0.003 265)",
+          "oklch(50% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(73% 0.002 265)",
+          "oklch(85% 0.001 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "app-border": {
+        "role": "tertiary",
+        "displayName": "App border",
+        "canonical": "#d5d9e0",
+        "tonalRamp": [
+          "oklch(15% 0.005 262)",
+          "oklch(26% 0.007 262)",
+          "oklch(38% 0.009 262)",
+          "oklch(50% 0.011 262)",
+          "oklch(61% 0.011 262)",
+          "oklch(73% 0.008 262)",
+          "oklch(85% 0.005 262)",
+          "oklch(95% 0.002 262)"
+        ]
+      },
+      "app-accent": {
+        "role": "tertiary",
+        "displayName": "App accent",
+        "canonical": "#1e4fa3",
+        "tonalRamp": [
+          "oklch(15% 0.073 260)",
+          "oklch(26% 0.102 260)",
+          "oklch(38% 0.131 260)",
+          "oklch(50% 0.146 260)",
+          "oklch(61% 0.146 260)",
+          "oklch(73% 0.117 260)",
+          "oklch(85% 0.066 260)",
+          "oklch(95% 0.029 260)"
+        ]
+      },
+      "app-live": {
+        "role": "tertiary",
+        "displayName": "App live",
+        "canonical": "#08662f",
+        "tonalRamp": [
+          "oklch(15% 0.059 151)",
+          "oklch(26% 0.083 151)",
+          "oklch(38% 0.106 151)",
+          "oklch(50% 0.118 151)",
+          "oklch(61% 0.118 151)",
+          "oklch(73% 0.095 151)",
+          "oklch(85% 0.053 151)",
+          "oklch(95% 0.024 151)"
+        ]
+      },
+      "app-talk": {
+        "role": "tertiary",
+        "displayName": "App talk",
+        "canonical": "#ae1f17",
+        "tonalRamp": [
+          "oklch(15% 0.090 29)",
+          "oklch(26% 0.125 29)",
+          "oklch(38% 0.161 29)",
+          "oklch(50% 0.179 29)",
+          "oklch(61% 0.179 29)",
+          "oklch(73% 0.143 29)",
+          "oklch(85% 0.081 29)",
+          "oklch(95% 0.036 29)"
+        ]
+      },
+      "app-busy": {
+        "role": "tertiary",
+        "displayName": "App busy",
+        "canonical": "#ffb000",
+        "tonalRamp": [
+          "oklch(15% 0.085 76)",
+          "oklch(26% 0.119 76)",
+          "oklch(38% 0.153 76)",
+          "oklch(50% 0.170 76)",
+          "oklch(61% 0.170 76)",
+          "oklch(73% 0.136 76)",
+          "oklch(85% 0.077 76)",
+          "oklch(95% 0.034 76)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and closing headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section titles and legal page titles."
+      },
+      "title-sm": {
+        "displayName": "Small title",
+        "purpose": "Invite page title."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Step titles, sub-headings and questions."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Normal text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Supporting text and report lines."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Notes, tags and small labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-line",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The page's curve: buttons, hero intro and trace."
+      },
+      {
+        "name": "button-color",
+        "value": "0.18s",
+        "purpose": "Button colour change."
+      },
+      {
+        "name": "button-press",
+        "value": "0.15s",
+        "purpose": "Button shrink to 98%."
+      },
+      {
+        "name": "hero-line",
+        "value": "0.7s",
+        "purpose": "The line runs in, once, from 1024px."
+      },
+      {
+        "name": "hero-message",
+        "value": "0.35s, 70ms apart, from 60ms",
+        "purpose": "Messages land as the line passes."
+      },
+      {
+        "name": "hero-intro-trace",
+        "value": "0.5s after 0.6s",
+        "purpose": "The first trace."
+      },
+      {
+        "name": "trace",
+        "value": "0.45s",
+        "purpose": "The trace redraws when a line is picked."
+      },
+      {
+        "name": "pdf-fold",
+        "value": "spring, bounce 0, 0.35s",
+        "purpose": "PDF lines fold in and out."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on white and tint.",
+      "html": "<button class=\"ds-btn-primary\">Ask for early access</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.1875rem 1.5rem 0; border: 0; border-radius: 10px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.125rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; color: #ffffff; background: var(--primary, #0862e0); transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--navy, #0a1f4d); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 3px solid #0862e0; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The second action, next to a primary button.",
+      "html": "<button class=\"ds-btn-secondary\">Get the radio app</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.1875rem 1.5rem 0; border: 0; border-radius: 10px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.125rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; color: var(--ink, #081a3a); background: var(--mist, #e3edfe); transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: var(--pale, #cfe0fd); } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 3px solid #0862e0; outline-offset: 3px; }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The main action on the blue field.",
+      "html": "<div class=\"ds-blue\"><button class=\"ds-btn-light\">Ask for early access</button></div>",
+      "css": ".ds-btn-light { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.1875rem 1.5rem 0; border: 0; border-radius: 10px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.125rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; color: var(--ink, #081a3a); background: #ffffff; transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-light:hover { background: var(--pale, #cfe0fd); } .ds-btn-light:active { transform: scale(0.98); } .ds-btn-light:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; } .ds-blue { background: var(--primary, #0862e0); padding: 1.5rem; }"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "The second action on the blue field.",
+      "html": "<div class=\"ds-blue\"><button class=\"ds-btn-navy\">Get the radio app</button></div>",
+      "css": ".ds-btn-navy { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.1875rem 1.5rem 0; border: 0; border-radius: 10px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.125rem; font-weight: 650; line-height: 1; white-space: nowrap; cursor: pointer; color: #ffffff; background: var(--navy, #0a1f4d); transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-navy:hover { background: var(--night, #061230); } .ds-btn-navy:active { transform: scale(0.98); } .ds-btn-navy:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; } .ds-blue { background: var(--primary, #0862e0); padding: 1.5rem; }"
+    },
+    {
+      "name": "Early Access Tag",
+      "kind": "chip",
+      "refersTo": "early-access-tag",
+      "description": "Under a title while reports are not in the store build.",
+      "html": "<p class=\"ds-tag\">Early access, not on Google Play yet</p>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; min-height: 2rem; margin: 0; padding: 0.125rem 0.75rem 0; border-radius: 6px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: #ffffff; background: var(--navy, #0a1f4d); }"
+    },
+    {
+      "name": "Section Title With Stop",
+      "kind": "custom",
+      "description": "A section title beside its stop on the page line, as seen from 1024px.",
+      "html": "<div class=\"ds-rail\"><span class=\"ds-stop\" aria-hidden=\"true\"></span><h2 class=\"ds-title\">Questions people ask</h2></div>",
+      "css": ".ds-rail { position: relative; padding: 2rem 0 2rem 6rem; background: #ffffff; } .ds-rail::before { content: ''; position: absolute; left: 0.5rem; top: 0; width: 12px; height: 100%; background: var(--primary, #0862e0); } .ds-stop { position: absolute; box-sizing: border-box; left: 0; margin-top: 0.7rem; width: 1.75rem; height: 1.75rem; border-radius: 999px; border: 7px solid var(--primary, #0862e0); background: #ffffff; } .ds-title { margin: 0; max-width: 18ch; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: clamp(2.25rem, 4.3vw, 3.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; color: var(--ink, #081a3a); }"
+    },
+    {
+      "name": "Message Plate",
+      "kind": "card",
+      "refersTo": "message-plate",
+      "description": "A chat message in the hero. White when picked.",
+      "html": "<div class=\"ds-blue\"><button class=\"ds-msg\" aria-pressed=\"false\"><span class=\"ds-meta\"><b>Anil, client</b><span>3:05 pm</span></span>Tile sample B ok for lobby</button><button class=\"ds-msg\" aria-pressed=\"true\"><span class=\"ds-meta\"><b>Sunil, stores</b><span>9:40 am</span></span>Cement 40 bags received, challan says 50</button></div>",
+      "css": ".ds-msg { display: block; width: 100%; max-width: 16rem; margin: 0 0 0.75rem; border: 0; border-radius: 0.875rem; padding: 0.625rem 0.875rem 0.5rem; text-align: left; cursor: pointer; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.0625rem; line-height: 1.3; color: #ffffff; background: var(--deep, #0b3a8f); transition: background-color 0.2s, color 0.2s; } .ds-msg:hover { background: var(--navy, #0a1f4d); } .ds-msg[aria-pressed='true'] { color: var(--ink, #081a3a); background: #ffffff; } .ds-msg:active { opacity: 1; } .ds-msg:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; } .ds-meta { display: flex; justify-content: space-between; margin-bottom: 0.125rem; font-size: 0.9375rem; color: var(--sky, #a9d0ff); } .ds-meta b { font-weight: 600; } .ds-msg[aria-pressed='true'] .ds-meta { color: var(--primary, #0862e0); } .ds-blue { background: var(--primary, #0862e0); padding: 1.5rem; }"
+    },
+    {
+      "name": "Note Input",
+      "kind": "input",
+      "refersTo": "note-input",
+      "description": "A labelled text field on the tint field.",
+      "html": "<label class=\"ds-label\">Add a note (optional)<input class=\"ds-input\" placeholder=\"Casting starts Friday at 7 am\"></label>",
+      "css": ".ds-label { display: block; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.125rem; font-weight: 600; line-height: 1.5; color: var(--ink, #081a3a); } .ds-input { display: block; box-sizing: border-box; width: 100%; height: 3.25rem; margin-top: 0.5rem; padding: 0.25rem 1rem 0; border: 2px solid var(--line-strong, #a9c2ea); border-radius: 0.875rem; background: #ffffff; font: inherit; font-weight: 400; color: var(--ink, #081a3a); caret-color: var(--primary, #0862e0); } .ds-input::placeholder { color: var(--faint, #55668a); } .ds-input:focus { border-color: var(--primary, #0862e0); } .ds-input:focus-visible { outline: 3px solid var(--primary, #0862e0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "A link in the top bar.",
+      "html": "<nav><a class=\"ds-nav\" href=\"#\">How it works</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.125rem 1rem 0; border-radius: 8px; font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); font-size: 1.0625rem; font-weight: 500; text-decoration: none; color: var(--ink, #081a3a); transition: background-color 0.15s; } .ds-nav:hover, .ds-nav:active { background: var(--mist, #e3edfe); } .ds-nav:focus-visible { outline: 3px solid var(--primary, #0862e0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Question Row",
+      "kind": "custom",
+      "description": "One question that opens to its answer.",
+      "html": "<details class=\"ds-q\"><summary>Is there an iPhone app?<svg class=\"ds-chev\" viewBox=\"0 0 512 512\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 184l144 144 144-144\" /></svg></summary><p>It’s coming soon. Raydio is on Android today.</p></details>",
+      "css": ".ds-q { border-block: 2px solid var(--mist, #e3edfe); font-family: var(--font-sans, 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif); } .ds-q summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4rem; padding-block: 0.75rem; box-sizing: border-box; list-style: none; cursor: pointer; font-size: 1.625rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink, #081a3a); transition: color 0.15s; } .ds-q summary::-webkit-details-marker { display: none; } .ds-q summary:hover, .ds-q summary:active { color: var(--primary, #0862e0); } .ds-q summary:focus-visible { outline: 3px solid var(--primary, #0862e0); outline-offset: 3px; } .ds-chev { flex: none; color: var(--primary, #0862e0); transition: transform 0.2s; } .ds-q[open] .ds-chev { transform: rotate(180deg); } .ds-q p { margin: 0; padding-bottom: 1.5rem; font-size: 1.125rem; line-height: 1.5; color: var(--muted, #425373); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One blue, one line",
+    "overview": "The look comes from metro signage and strip maps: big plain words, flat colour, and one thick line with stops on it. The line says what the product does. A site's messages are the stops, and the report is where they arrive.\n\nThe page is a stack of flat, full-width fields in white, pale tint, blue and navy. A single 12px line joins them. White plates sit on the fields and hold the report, the choices and the app screens. Nothing floats, glows or fades.\n\nThe page speaks in one bilingual type family. The app screens inside it keep the app's own fonts and colours, so people see the real product and not a restyled copy.\n\nThe home page uses the whole system. The invite and legal pages use the same tokens, type, buttons and plates, but they have no line.",
+    "keyCharacteristics": [
+      "One 12px line, with ringed stops, that runs down the home page.",
+      "Flat fields: white, tint, blue and navy.",
+      "Heavy, tight Anek headlines in English and Hindi.",
+      "Small-radius plates with no shadow.",
+      "Real app screens, in the app's own style."
+    ],
+    "rules": [
+      {
+        "name": "The Flat Field Rule",
+        "body": "Every section sits on one flat colour: white, tint, blue or navy. No gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The App Colours Stay In The App Rule",
+        "body": "`app-*` colours appear only inside app-screen fragments and the PDF. Green, red and amber are never page colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Anek is the page speaking. Inter and Space Grotesk are the app speaking. Never swap them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Words Rule",
+        "body": "The look comes from the metro, but the copy never says so. No metro, station or route talk. Write about messages, reports, sites and crews.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Line Rule",
+        "body": "The home page has one page line. From 1024px it must never break between the hero and the closing ring. A new section must carry it.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Nothing casts a shadow. If a plate gets lost, change the field or add the thin outline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page line unbroken from 1024px, from the hero to the closing ring.",
+      "**Do** build new sections with `Field` and `FieldTitle`, so the line, stops and focus colour come with them.",
+      "**Do** put two sections on one field when they belong together, and use a new field colour when they do not.",
+      "**Do** set Hindi in Anek Devanagari and mark it with `lang=\"hi\"`.",
+      "**Do** keep the existing token names. The invite and legal pages depend on them.",
+      "**Do** say on the page that example sites, people and messages are made up.",
+      "**Do** keep touch targets at least 44px tall."
+    ],
+    "donts": [
+      "**Don't** add shadows, gradients or blur.",
+      "**Don't** use `app-*` colours, Inter or Space Grotesk outside app screens and the PDF.",
+      "**Don't** use green, red or amber on the page itself.",
+      "**Don't** use metro words in the copy.",
+      "**Don't** draw a second page line, or add a line to the invite and legal pages.",
+      "**Don't** use `sky` for text on the blue field. Use white."
+    ]
+  }
+}
